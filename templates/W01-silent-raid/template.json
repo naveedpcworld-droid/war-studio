@@ -1,0 +1,80 @@
+{
+ "name": "Silent Raid Breakdown",
+ "from": "Brothers In Arms Global (2.7M) / Eye on the Line / Iron Recon / Trench Clock",
+ "about": "Ek operation, shuru se end tak. Calm 3rd-person present-tense narration jo har move ka WHY batati hai. DEFAULT template.",
+ "length_min": [
+  12,
+  20
+ ],
+ "cut_sec": [
+  3,
+  6
+ ],
+ "intro": {
+  "type": "time_card",
+  "text": "8:30 AM",
+  "bg": "000000",
+  "font": "bebas",
+  "secs": 2.5
+ },
+ "narration": {
+  "voice": "calm young male, documentary",
+  "tense": "present",
+  "person": "third",
+  "density": "35-45% of runtime",
+  "silent_on": [
+   "contact",
+   "grenade",
+   "wounded",
+   "surrender",
+   "radio calls"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.16
+ },
+ "music": {
+  "type": "low tension drone",
+  "volume": 0.09
+ },
+ "subtitles": {
+  "for": "original soldier speech only",
+  "font": "sans",
+  "size": 44,
+  "color": "FFFFFF",
+  "box": "1E3A8A",
+  "box_alpha": 0.55,
+  "y": 0.88,
+  "case": "sentence"
+ },
+ "flags": {
+  "shape": "rect",
+  "size": 54,
+  "tracked": true,
+  "labels": false
+ },
+ "labels": {
+  "style": "parenthetical",
+  "examples": [
+   "(recon drone)",
+   "(grenade)",
+   "(AGS-17)"
+  ]
+ },
+ "marks": [
+  "circle_zoom"
+ ],
+ "brand_chip": {
+  "pos": "tl",
+  "text": "CHANNEL NAME"
+ },
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 1.05,
+  "tint": "cool",
+  "vignette": 0.3
+ },
+ "censor": "blur KIA faces/bodies",
+ "outro": "humane reflective line + soft subscribe ask"
+}

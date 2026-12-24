@@ -1,0 +1,59 @@
+{
+ "name": "Minutes of Hell",
+ "from": "Sinyor Military (3.5M '28 Minutes of Hell') / UaWarrior (3.7M '38 Minutes of Hell')",
+ "about": "Lambi (25-40 min) almost-uncut POV mission, narrator sirf context deta hai. Cold open = sabse intense 3-5 sec.",
+ "length_min": [
+  25,
+  40
+ ],
+ "cut_sec": [
+  1,
+  5
+ ],
+ "intro": {
+  "type": "cold_open_action",
+  "secs": 4
+ },
+ "narration": {
+  "voice": "smooth AI documentary",
+  "tense": "past+present",
+  "person": "third",
+  "density": "20-30%",
+  "silent_on": [
+   "firefight",
+   "radio",
+   "shouting"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.2
+ },
+ "music": {
+  "type": "ambient cinematic drone",
+  "volume": 0.08
+ },
+ "subtitles": {
+  "for": "original speech (translated)",
+  "font": "bold",
+  "size": 50,
+  "color": "FFFFFF",
+  "box": null,
+  "stroke": 4,
+  "y": 0.84,
+  "case": "upper"
+ },
+ "flags": null,
+ "marks": [],
+ "brand_chip": {
+  "pos": "tr",
+  "text": "LOGO"
+ },
+ "source_watermark": "unit watermark rehne do + title/description mein '@source' credit",
+ "grade": {
+  "saturation": 1.1,
+  "contrast": 1.1
+ },
+ "censor": "blur KIA",
+ "outro": "result summary + respect line"
+}

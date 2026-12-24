@@ -1,0 +1,51 @@
+{
+ "name": "Map Analyst (faceless Cappy)",
+ "from": "Cappy Army (5.2M Bradley) / Combat Veteran News",
+ "about": "Tactical analysis: map + arrows + pins, phir footage. Cappy face-cam use karta hai - hamara faceless version: map-first, sirf voice.",
+ "length_min": [
+  18,
+  25
+ ],
+ "cut_sec": [
+  3,
+  6
+ ],
+ "intro": {
+  "type": "hook_line_over_footage",
+  "text": "Today we're analyzing some of the worst combat footage ever captured",
+  "secs": 5
+ },
+ "narration": {
+  "voice": "serious analytical (ex-infantry tone)",
+  "tense": "present",
+  "person": "'we can see'",
+  "density": "60-70%"
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.12
+ },
+ "music": {
+  "type": "low documentary",
+  "volume": 0.08
+ },
+ "subtitles": null,
+ "flags": {
+  "shape": "rect",
+  "size": 48,
+  "tracked": true,
+  "labels": true
+ },
+ "marks": [
+  "map_arrows",
+  "dashed_circle",
+  "zoom_punch_in",
+  "pip_on_map"
+ ],
+ "brand_chip": null,
+ "grade": {
+  "saturation": 1.0
+ },
+ "censor": "blur",
+ "outro": "bigger-picture line (territory/ISW) + next video"
+}

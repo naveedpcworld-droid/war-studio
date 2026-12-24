@@ -1,0 +1,25 @@
+# secrets — kabhi commit nahi
+.env
+*.env
+config.env
+license.lic
+*.key
+*secret*
+*token*
+
+# raw yt-dlp dumps (bade + yt-dlp apna random geo IP field daalta hai) — local only
+sources/raw/
+
+# project media
+projects/*/raw.*
+projects/*/*.mp4
+projects/*/*.mkv
+projects/*/*.webm
+projects/*/out/
+work/
+
+# python / os
+__pycache__/
+*.pyc
+.DS_Store
+._*

@@ -1,0 +1,67 @@
+{
+ "name": "Raw Doc + Viewer Questions",
+ "from": "San English (1.3M) / SAN Tactical / Jupiter Intel",
+ "about": "'Documentary' framing, NO music (realism), date+time banner, narrator viewer se sawaal karta hai, episode cliffhanger se doosra operation.",
+ "length_min": [
+  16,
+  26
+ ],
+ "cut_sec": [
+  2,
+  4
+ ],
+ "intro": {
+  "type": "date_time_banner",
+  "text": "MAY 5, 2023",
+  "sub": "10:15",
+  "bg": "000000",
+  "font": "bebas",
+  "secs": 2
+ },
+ "narration": {
+  "voice": "authoritative AI",
+  "tense": "present",
+  "person": "'our men'",
+  "density": "30%",
+  "hooks": [
+   "Let's see what happens in the coming minutes",
+   "What do you think?",
+   "Don't turn off the video"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.25
+ },
+ "music": null,
+ "subtitles": {
+  "for": "original speech",
+  "font": "sans",
+  "size": 44,
+  "color": "FFFFFF",
+  "box": null,
+  "stroke": 3,
+  "y": 0.86,
+  "case": "sentence"
+ },
+ "flags": {
+  "shape": "circle",
+  "size": 60,
+  "tracked": false,
+  "labels": false
+ },
+ "marks": [
+  "red_target_circle",
+  "circular_pip_zoom"
+ ],
+ "brand_chip": {
+  "pos": "tl",
+  "text": "LOGO"
+ },
+ "grade": {
+  "saturation": 0.9,
+  "contrast": 1.05
+ },
+ "censor": "red silhouette sirf thumbnail par",
+ "outro": "cliffhanger -> doosra operation"
+}

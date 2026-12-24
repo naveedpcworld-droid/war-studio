@@ -1,0 +1,45 @@
+{
+ "name": "Raw Uncut + Chapters",
+ "from": "Civ Div (21M 'My MOST INTENSE GoPro') / WarLeaks ('FULL' uploads)",
+ "about": "Almost no narration: sirf chapter cards (time, place, objective) + translated subtitles. Lambi footage ke liye, high-volume.",
+ "length_min": [
+  20,
+  60
+ ],
+ "cut_sec": [
+  10,
+  60
+ ],
+ "intro": {
+  "type": "chapter_card",
+  "text": "PART 1 - THE APPROACH",
+  "secs": 3
+ },
+ "narration": null,
+ "original_audio": {
+  "keep": true
+ },
+ "music": null,
+ "subtitles": {
+  "for": "original speech",
+  "font": "sans",
+  "size": 44,
+  "color": "FFFFFF",
+  "box": "000000",
+  "box_alpha": 0.5,
+  "y": 0.88,
+  "case": "sentence"
+ },
+ "flags": null,
+ "marks": [
+  "chapter_card"
+ ],
+ "brand_chip": {
+  "pos": "tr",
+  "text": "LOGO"
+ },
+ "grade": {
+  "saturation": 1.05
+ },
+ "censor": "blur"
+}

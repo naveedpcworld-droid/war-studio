@@ -1,0 +1,65 @@
+{
+ "name": "Top-N Countdown",
+ "from": "Sinyor ('20 Most Brutal Tank Duels' 2.3M, 'Top 20 Tank Over Mine' 1.8M)",
+ "about": "10/20 clips ki ranking. POV clips + thoda drone context. Har clip se pehle number card.",
+ "length_min": [
+  15,
+  20
+ ],
+ "cut_sec": [
+  2,
+  4
+ ],
+ "intro": {
+  "type": "fast_montage",
+  "secs": 8
+ },
+ "narration": {
+  "voice": "energetic AI",
+  "density": "40%"
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.2
+ },
+ "music": {
+  "type": "tense trailer",
+  "volume": 0.1
+ },
+ "subtitles": {
+  "for": "original speech",
+  "font": "bold",
+  "size": 46,
+  "color": "FFFFFF",
+  "box": null,
+  "stroke": 4,
+  "y": 0.86,
+  "case": "upper"
+ },
+ "flags": {
+  "shape": "rect",
+  "size": 54,
+  "labels": true
+ },
+ "marks": [
+  "number_card",
+  "circle_zoom"
+ ],
+ "brand_chip": {
+  "pos": "tr",
+  "text": "LOGO"
+ },
+ "number_card": {
+  "font": "anton",
+  "size": 200,
+  "color": "FFFFFF",
+  "accent": "E10600",
+  "secs": 1.2
+ },
+ "grade": {
+  "saturation": 1.15,
+  "contrast": 1.1
+ },
+ "censor": "blur",
+ "outro": "#1 + subscribe"
+}

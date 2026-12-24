@@ -1,0 +1,56 @@
+{
+ "name": "Freeze-Frame Tactical Breakdown",
+ "from": "Instruktor Schastlivy (2.7M) / Oleg Reacts (2M) / Combat Veteran News",
+ "about": "Reaction format ka faceless version: footage chalti hai, important moment par FREEZE + telestrator lines/circles + narrator explain, phir resume.",
+ "length_min": [
+  20,
+  35
+ ],
+ "cut_sec": [
+  5,
+  15
+ ],
+ "intro": {
+  "type": "hook_clip_then_title",
+  "secs": 6
+ },
+ "narration": {
+  "voice": "instructor, conversational",
+  "tense": "present",
+  "person": "first ('look here')",
+  "density": "50%"
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.15
+ },
+ "music": null,
+ "subtitles": {
+  "for": "original speech",
+  "font": "sans",
+  "size": 42,
+  "color": "FFFFFF",
+  "box": "000000",
+  "box_alpha": 0.6,
+  "y": 0.9,
+  "case": "sentence"
+ },
+ "flags": {
+  "shape": "circle",
+  "size": 50
+ },
+ "marks": [
+  "freeze_frame",
+  "telestrator_lines",
+  "circle_zoom"
+ ],
+ "brand_chip": {
+  "pos": "tl",
+  "text": "LOGO"
+ },
+ "grade": {
+  "saturation": 1.0
+ },
+ "censor": "blur",
+ "outro": "lessons learned list"
+}
