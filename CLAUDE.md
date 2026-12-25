@@ -5,7 +5,7 @@ Owner Roman Urdu mein baat karte hain. Short replies do.
 
 ## HARD rules
 - **Footage sirf original sources se** (`sources/SOURCES-RANKED.md`, Tier 1-3). Competitors (Sinyor, San English, Brothers In Arms, Cappy, War Vault, UaWarrior…) ki footage **kabhi nahi**, sirf unka style.
-- **Sirf KEEP/MAYBE videos** (`sources/videos_keep.csv`, `videos_all.csv`). REJECT (documentary, interview, story, news, drone-only, promo) use mat karo. Doubt ho to frames dekh kar khud confirm karo (`watch` skill / ego-browser).
+- **Sirf KEEP/MAYBE videos** (`sources/videos_keep.csv`, `videos_all.csv`). REJECT (documentary, interview, story, news, drone-only, promo) use mat karo. Har KEEP ka faisla poori video ke storyboard (~600 frames, ego lite browser) se hua hai — `commentary_score` 7+ pehle. Doubt ho to frames dekh kar khud confirm karo.
 - **Koi API key, token, .env, email ya owner ki private info repo mein nahi.** Commit se pehle: `git grep -nE "sk-|AIza|ghp_|token|@gmail"`.
 - Video build sirf **React Video Editor Pro** mein (Remotion folder ka editor-build-rule). Bulk mein video files download mat karo, sirf wahi video jis par kaam ho raha hai.
 - Flag/unit/side sach hone chahiye (armband + source description). Lashen/chehre blur.
@@ -16,7 +16,7 @@ Owner Roman Urdu mein baat karte hain. Short replies do.
 2. Source video: description + EN subtitles lo (ab3army/Azov human EN subs dete hain). Timeline banao: contact, grenade, surrender, wounded moments.
 3. Script: `analysis/COMMENTARY-DNA.md` 7 beats. Narration ~30-40%, punchy moments par chup.
 4. Edit specs: `templates/<ID>/template.json`.
-5. Thumbnail: `tools/thumbnail.py` (T1/T2/T3), 2-3 options do.
+5. Thumbnail: **ChatGPT `@thumbnail-gpt` tool** se, competitor thumbnail + source frame `--ref` (`thumbnails/THUMBNAIL-STYLES.md`). 16:9, khud judge + `--change`. 2-3 options do. (`tools/thumbnail.py` sirf rough mock.)
 6. Title + description + tags (`analysis/COMPETITORS.md` §5).
 
 ## Files

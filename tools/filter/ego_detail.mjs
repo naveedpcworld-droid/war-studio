@@ -4,7 +4,7 @@ const OUT = '__OUT__'; const SB = __SB__;
 fs.mkdirSync(OUT+'/sb',{recursive:true});
 const NAME="war-studio youtube metadata";
 const entry=(await listTaskSpaces()).find(s=>s.name===NAME);
-const task = entry ? (entry.ownership==='user'? await claimTaskSpace(NAME): await useTaskSpace(NAME)) : await createTaskSpace(NAME);
+const task = !entry ? await createTaskSpace(NAME) : entry.ownership==='user' ? await claimTaskSpace(NAME) : entry.ownership==='agentDelegatedToUser' ? await takeOverTaskSpace(NAME) : await useTaskSpace(NAME);
 const page = task.page("p1");
 if(!(await page.url()).includes('youtube.com')) await page.goto("https://www.youtube.com/");
 const bad=i=>{ if(!fs.existsSync(`${OUT}/${i}.json`)) return true; try{const j=JSON.parse(fs.readFileSync(`${OUT}/${i}.json`,'utf8')); return !!j.error || (SB && !j.sb && j.playability==='UNPLAYABLE')}catch(e){return true} };
@@ -33,15 +33,20 @@ for(let b=0;b<todo.length;b+=__BATCH__){
   await Promise.all(res.map(async keep=>{
     const spec=keep.spec; delete keep.spec;
     if(SB && spec){
-      const parts=spec.split('|'); const base=parts[0]; const lv=parts.length>3?2:parts.length-2;
-      const [w,h,count,cols,rows,interval,name,sigh]=parts[lv+1].split('#');
-      const sheets=Math.ceil((+count)/((+cols)*(+rows)));
-      const pick=sheets>4?[...new Set([0,Math.floor(sheets/3),Math.floor(2*sheets/3),sheets-1])]:[...Array(sheets).keys()];
-      keep.sb=[]; keep.sb_frag_total=sheets;
-      for(const k of pick){
-        const url=base.replace('$L',String(lv)).replace('$N',name.replace('$M',String(k)))+'&sigh='+sigh;
-        try{ const rr=await fetch(url); if(rr.ok){ const p=`${OUT}/sb/${keep.id}_${k}.jpg`; fs.writeFileSync(p,Buffer.from(await rr.arrayBuffer())); keep.sb.push(p);} }catch(e){}
-      }
+      const parts=spec.split('|'); const base=parts[0]; keep.sb=[]; keep.sb_full=[];
+      const grabLv=async(lv,maxSheets,spread,tag)=>{
+        if(!parts[lv+1]) return [];
+        const [w,h,count,cols,rows,interval,name,sigh]=parts[lv+1].split('#');
+        const sheets=Math.ceil((+count)/((+cols)*(+rows)));
+        let pick=[...Array(sheets).keys()];
+        if(sheets>maxSheets) pick=spread?[...new Set([...Array(maxSheets).keys()].map(i=>Math.round(i*(sheets-1)/(maxSheets-1))))]:pick.slice(0,maxSheets);
+        const got=await Promise.all(pick.map(async k=>{
+          const url=base.replace('$L',String(lv)).replace('$N',name.replace('$M',String(k)))+'&sigh='+sigh;
+          try{ const rr=await fetch(url); if(rr.ok){ const p=`${OUT}/sb/${keep.id}_L${lv}_${k}.jpg`; fs.writeFileSync(p,Buffer.from(await rr.arrayBuffer())); return p;} }catch(e){}
+          return null; }));
+        return got.filter(Boolean);
+      };
+      [keep.sb_full, keep.sb] = await Promise.all([grabLv(1,6,true,'full'), grabLv(2,4,true,'mid')]);        // 160x90 frames, 5x5 per sheet, 4 spread sheets
     }
     if(!keep.error) ok++;
     fs.writeFileSync(`${OUT}/${keep.id}.json`, JSON.stringify(keep));

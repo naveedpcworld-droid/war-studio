@@ -4,9 +4,10 @@
 2. Thumbnails: `https://i.ytimg.com/vi/<id>/hqdefault.jpg` → `$WORK/thumbs/`
 3. **Stage A** `stageA.py`: title + duration + thumbnail → Gemini category (POV_COMBAT, DOCUMENTARY, INTERVIEW, STORY, NEWS, DRONE, MONTAGE_PROMO …) + side.
 4. **Stage B** (frames): candidates (POV/MIXED, aur 4 min+ ke DOCUMENTARY/STORY/DRONE)
-   - `ego_run.sh` (Eagle Eye / ego-browser): watch page parse → date, views, subtitles + storyboard sheets (~100 frames). `stageB.py` frames judge karta hai.
+   - `ego_run.sh` (ego lite browser, YouTube **logged in** — logged-out session ~800 pages ke baad "Video unavailable" deta hai): watch page parse → date, views, subtitles + storyboard sheets (~100 frames). `stageB.py` frames judge karta hai.
    - YouTube rate-limit ho jaye to `frames3.py` (auto frames 25/50/75%) + `stageB3.py`.
-5. `merge.py` → `sources/videos_all.csv`, `videos_keep.csv`, channel stats.
+5. **Stage C (final, strict)** `stageC.py detail_dir out.jsonl`: har candidate video ki **poori video** ke storyboard sheets (L1 = ~600 frames start→end + L2 bade frames) → pov_share, combat_share, interview/drone/graphics share, longest continuous POV run, face-cam overlay, `commentary_score` 1-10, KEEP/MAYBE/REJECT. KEEP = POV ≥55%, combat ≥45%, interviews ≤15%, score ≥7. Ye Stage B ke faisle override karta hai.
+6. `merge.py` → `sources/videos_all.csv`, `videos_keep.csv`, channel stats.
 
 Env: `export VISION_API_KEY=...` (OpenAI-compatible vision endpoint, default OpenLux `gemini-3.8-flash`; `VISION_URL` se badal sakte ho), `export WORK=/tmp/war-work`.
 Keys kabhi repo mein mat daalo.

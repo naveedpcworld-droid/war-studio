@@ -1,7 +1,19 @@
 # Thumbnail styles
 
+> **Asli thumbnail hamesha ChatGPT se (`@thumbnail-gpt` tool, owner ka setup: `thumbnail-tool-chatgpt/`).**
+> Reference = competitor ka asli top thumbnail (`analysis/sheets/`) + source video ka frame. Pillow renderer
+> (`tools/thumbnail.py`) sirf layout ka rough mock hai — final thumbnail nahi.
+
+### ChatGPT flow (default)
+1. Style chuno (neeche T1-T6 table) aur us style ka **competitor thumbnail** `--ref` do + source video ka 1-2 frame `--ref`.
+2. Prompt (hamesha **16:9** likho): scene asli video wala, flags sach (armband dekh kar), 0-4 words text, ek red arrow/circle focal point, lashen/khoon censor.
+   ```bash
+   node thumbnail-tool-chatgpt/thumb.js "16:9 YouTube thumbnail in the exact style of reference 1: first-person helmet-cam view from reference 2 ... circle flags UA over the soldier, RU over the enemy treeline, red arrow, no other text" --ref analysis/sheets/<competitor>.jpg --ref frame.jpg --out projects/<video>/
+   ```
+3. Khud judge karo (flags, spelling, arrow, text size 160px par readable). Ghalat ho to `--change "..."` — ghalat thumbnail kabhi aage mat do. 2-3 options do.
+
 6 styles, competitors ke top thumbnails se banaye gaye (sheets: `analysis/sheets/`).
-Preview (sab ek frame par): `thumbnails/previews/ALL-STYLES.jpg`.
+Rough layout mocks (Pillow, sirf reference ke liye): `thumbnails/previews/ALL-STYLES.jpg`.
 
 ```bash
 python3 tools/thumbnail.py job.json          # ek thumbnail (job format: tools/thumbnail.py ke upar likha hai)
