@@ -14,7 +14,7 @@ Format Brothers In Arms Global / Sinyor Military / San English jaisa hai, footag
 | `sources/FILTER-SUMMARY.md` | 8,757 videos kaise filter hui, har channel ka keep/reject |
 | `sources/source_audit.csv` | 88 channels: original owner ya faceless repost/competitor (evidence ke saath). 64 naye original units: `sources_ranked.csv` (`audit_evidence`) |
 | `sources/videos_all.csv` / `.json` | Har video: URL, title, channel, views, date, length, side, KEEP/MAYBE/REJECT + wajah |
-| `sources/videos_usable.csv` | **⭐ Use karne wali list: 1,209 GoPro combat videos** — har video ke saath `use_as` (full video / compilation clip / cut segments) aur `credit_original` (asli unit + link) |
+| `sources/videos_usable.csv` | **⭐ Use karne wali list: 1,589 GoPro combat videos** — har video ke saath `use_as` (full video / compilation clip / cut segments) aur `credit_original` (asli unit + link) |
 | `sources/videos_keep.csv` | 332 KEEP+CLIP sirf original channels se (score ke hisaab se) |
 | `sources/videos_maybe_cut_segments.csv` | 144 MAYBE (original channels): docs/mixed videos jinke POV segments kaatne hain |
 | `sources/videos_keep_from_aggregators.csv` | 1,133 GoPro videos re-upload/competitor channels par — 733 ki asli unit trace ho gayi (`traced_original`, `traced_link`) |
@@ -32,7 +32,8 @@ Format Brothers In Arms Global / Sinyor Military / San English jaisa hai, footag
 | `assets/fonts/` | Anton, Bebas Neue, Oswald (OFL) |
 
 ## Short findings (25 Dec 2026)
-- **104 channels, 51,299 videos** check hue (koi limit nahi — har channel ki saari videos). Thumbnail triage ke baad **6,018 GoPro candidates ki poori video ke ~600 frames** ego lite browser se dekhe → **502 KEEP + 705 CLIP + 402 MAYBE**. Use-ready (`videos_usable.csv`): **1,209** (476 original channels + 733 re-uploads jinki asli unit trace hui).
+- **104 channels, 51,299 videos** check hue (koi limit nahi). Thumbnail triage ke baad **7,322 GoPro candidates ki poori video ke ~600 frames** ego lite se dekhe, aur **678 age-restricted** videos (jinke frames YouTube age-verification ke bina nahi deta) YouTube ke apne 25/50/75% frames se judge hui → **602 KEEP + 1,003 CLIP + 426 MAYBE**. Use-ready (`videos_usable.csv`): **1,589** (514 original channels + 1,075 re-uploads jinki asli unit trace hui; 431 age-restricted = blur + limited ads).
+- **`review/review.html`** — 1,621 GoPro videos jo list mein nahi aayin lekin kareeb thin (chhoti, combat kam, doc ke andar GoPro, repost jiska credit nahi mila). Browser mein kholo, ✅/❌ dabao, "Approved list copy karo" → chat mein paste. Data: `review/review_candidates.csv`.
 - **Sach:** official channels zyada tar news/interviews daalte hain (Army TV 18.6k videos mein GoPro ~1%). Units ki asli GoPro zyada tar **Telegram** par hai — 2-3k+ ke liye agla qadam Telegram channels.
 - **Channel audit:** FUNKER530, WarLeaks, Военная сводка, archives = faceless repost → Tier 4 (footage wahan se mat uthao, asli unit trace karo). Civ Div, Sinyor, DifferentBreedTV = competitors. **70 naye original sources** mile (64 similar-channel search se: HUR, DPSU, 28th/93rd/92nd/36th/110th brigades, Lyut, Kalinoŭski, Freedom of Russia Legion, foreign volunteers…; 6 pehle: National Guard CC BY 4.0, 95th/80th, Army TV…).
 - **Top sources:** @ab3army (KEEP median 2.7M, competitors ka #1 source) · UNITED24 · @ILDUkraine (foreign volunteers, English audio) · Azov (EN + UA) · SSO · Kraken · DIU Legion.

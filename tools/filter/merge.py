@@ -6,7 +6,7 @@ def jl(p): return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 A={o['id']:o for o in jl(W+'stageA.jsonl')+jl(W+'stageA_new.jsonl')+jl(W+'stageA_x.jsonl')}
 B={o['id']:o for o in jl(W+'stageB.jsonl')}
 B3={o['id']:o for o in jl(W+'stageB3.jsonl')+jl(W+'stageB3_new.jsonl')}
-C={o['id']:o for o in jl(W+'stageC.jsonl')}
+C={o['id']:o for o in jl(W+'stageC.jsonl')+jl(W+'stageC_age.jsonl')}
 import re as _re
 EM=_re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
 TR={}
@@ -39,7 +39,7 @@ for vid,(key,e) in flat.items():
     date=d.get('upload_date') or (datetime.date.fromtimestamp(e['timestamp']).strftime('%Y%m%d') if e.get('timestamp') else '')
     c=C.get(vid); score=None; combat=None; run=None
     if c:
-        v=c.get('verdict'); method='full-video storyboard (ego lite, ~600 frames)'; why=c.get('why'); typ=c.get('format'); pov=c.get('pov_share')
+        v=c.get('verdict'); method=('age-restricted: YouTube auto-frames 25/50/75% + thumbnail' if c.get('method')=='age_restricted_4frames' else 'full-video storyboard (ego lite, ~600 frames)'); why=c.get('why'); typ=c.get('format'); pov=c.get('pov_share')
         score=c.get('commentary_score'); combat=c.get('combat_share'); run=c.get('longest_pov_run_tiles')
         if v in ('REJECT','MAYBE','KEEP') and (pov or 0)>=70 and (combat or 0)>=50 and (dur or 0)<300 and (c.get('interview_share') or 0)<=15:
             v='CLIP'; why='short strong POV combat clip — use in multi-clip compilations — '+(why or '')
@@ -57,7 +57,6 @@ for vid,(key,e) in flat.items():
         why=REJ_REASON.get(a['cat'],a['cat'])+' — '+(a.get('why') or '')
         if (dur or 0)<60 and a['cat']=='POV_COMBAT': v='MAYBE'; why='short POV clip (<60s) — compilation use only — '+(a.get('why') or '')
     if d.get('playability') in ('AGE_CHECK_REQUIRED','CONTENT_CHECK_REQUIRED'):
-        if v=='KEEP': v='MAYBE'
         why='YouTube age-restricted / graphic (limited ads, blur needed) — '+(why or '')
     if (a.get('side') in ('Hamas',)) or ('eyes of hamas' in (e.get('title') or '').lower()):
         v='REJECT'; why='extremist-produced footage (Hamas/ISIS-filmed) — YouTube violent-extremism policy, never use — '+(why or '')

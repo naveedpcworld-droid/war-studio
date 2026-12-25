@@ -2,7 +2,7 @@
 
 Asli helmet-cam / GoPro war footage par English commentary videos (faceless).
 
-1. **Footage chuno:** `sources/SOURCES-RANKED.md` (Tier 1 se shuru) → `sources/videos_usable.csv` (1,209 GoPro videos; `use_as` + `credit_original` column). KEEP = poori video, CLIP = compilation/Shorts, MAYBE = segments. Tier 4 (faceless repost) se footage kabhi nahi — asli unit se lo.
+1. **Footage chuno:** `sources/SOURCES-RANKED.md` (Tier 1 se shuru) → `sources/videos_usable.csv` (1,589 GoPro videos; `use_as` + `credit_original` column). KEEP = poori video, CLIP = compilation/Shorts, MAYBE = segments. Tier 4 (faceless repost) se footage kabhi nahi — asli unit se lo.
 2. **Format chuno:** `templates/TEMPLATES.md` → default **W01 Silent Raid** (12-18 min). Hafte mein ek **W02 Minutes of Hell** (25-40 min).
 3. **Script likho:** `analysis/COMMENTARY-DNA.md` ka 7-beat formula. Facts sirf source video ke description/subtitles se.
 4. **Edit:** React Video Editor Pro (`react-video-editor-pro/`, localhost:3000) mein, template ki specs ke saath (intro card, subtitles, flags, zoom, grade).
