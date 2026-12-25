@@ -5,14 +5,14 @@ Owner Roman Urdu mein baat karte hain. Short replies do.
 
 ## HARD rules
 - **Footage sirf original sources se** (`sources/SOURCES-RANKED.md`, Tier 1-3). Competitors (Sinyor, San English, Brothers In Arms, Cappy, War Vault, UaWarrior…) ki footage **kabhi nahi**, sirf unka style.
-- **Sirf KEEP/MAYBE videos** (`sources/videos_keep.csv`, `videos_all.csv`). REJECT (documentary, interview, story, news, drone-only, promo) use mat karo. Har KEEP ka faisla poori video ke storyboard (~600 frames, ego lite browser) se hua hai — `commentary_score` 7+ pehle. Doubt ho to frames dekh kar khud confirm karo.
+- **Sirf `sources/videos_usable.csv` ki videos** (KEEP = full video, CLIP = compilation/Shorts, MAYBE = segments kaato). Re-upload wali row mein `credit_original` ki asli unit se footage lo aur usi ko credit do. REJECT (documentary, interview, story, news, drone-only, promo) use mat karo. Har KEEP ka faisla poori video ke storyboard (~600 frames, ego lite browser) se hua hai — `commentary_score` 7+ pehle. Doubt ho to frames dekh kar khud confirm karo.
 - **Koi API key, token, .env, email ya owner ki private info repo mein nahi.** Commit se pehle: `git grep -nE "sk-|AIza|ghp_|token|@gmail"`.
 - Video build sirf **React Video Editor Pro** mein (Remotion folder ka editor-build-rule). Bulk mein video files download mat karo, sirf wahi video jis par kaam ho raha hai.
 - Flag/unit/side sach hone chahiye (armband + source description). Lashen/chehre blur.
 - Description mein credit: "Original footage: <unit> — <channel link>. Used for commentary, analysis and education."
 
 ## "war video banao" flow
-1. Owner se poochho: template (W01 default) + topic/angle (foreign volunteers, trench clearing, surrender, armor). Ya `videos_keep.csv` se top 5 suggest karo (views, side, length, en_subs=yes pehle).
+1. Owner se poochho: template (W01 default) + topic/angle (foreign volunteers, trench clearing, surrender, armor). Ya `videos_usable.csv` se top 5 suggest karo (KEEP, commentary_score, views, en_subs=yes pehle). W06/W07 ke liye CLIP rows.
 2. Source video: description + EN subtitles lo (ab3army/Azov human EN subs dete hain). Timeline banao: contact, grenade, surrender, wounded moments.
 3. Script: `analysis/COMMENTARY-DNA.md` 7 beats. Narration ~30-40%, punchy moments par chup.
 4. Edit specs: `templates/<ID>/template.json`.

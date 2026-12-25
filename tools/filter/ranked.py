@@ -52,6 +52,16 @@ M={
  'add_BryceWilson':(3,24,'Photojournalist own Donbas 2015-16 footage','UC0CyM4u7GkhT4-kLjv5H_sQ','–','NAYA. Journalist (soldier nahi).'),
 }
 TIER={1:'Tier 1 — original units jinki footage competitors sabse zyada use karte hain + best performance',2:'Tier 2 — achhe original POV sources (kam use hue = kam competition)',3:'Tier 3 — doosri jangen / doosri sides ke original sources (US-Afghanistan, Israel, Kraken old, journalist)',4:'Tier 4 — FACELESS REPOST / aggregators / translators (footage ke owner NAHI — yahan se mat uthao, sirf original dhoondhne ke liye)',5:'Bahar — competitors / reaction / non-combat'}
+NS={}
+if os.path.exists(W+'new_sources2.jsonl'):
+    for l in open(W+'new_sources2.jsonl'):
+        o=json.loads(l); NS[o['channel_id']]=o
+for k,s_ in S.items():
+    if k.startswith('add2_') and k not in M:
+        o=NS.get(s_.get('id'),{})
+        t=2 if (o.get('side') or 'UA') in ('UA','Ukraine') else 3
+        M[k]=(t,900,('Official unit' if o.get('origin')=='OFFICIAL_UNIT' else 'Own footage creator')+' — '+(o.get('evidence') or '')[:90],s_.get('id'),'–','NAYA (similar-channel search). Confidence: '+(o.get('confidence') or '?'))
+        if o.get('subs') and s_.get('id'): subs[s_['id']]=o['subs']
 rows=[]
 for k,(t,rk,typ,h,comp,note) in M.items():
     s=S.get(k,{}); cid=s.get('id') or (h if h.startswith('UC') else None)
@@ -59,13 +69,14 @@ for k,(t,rk,typ,h,comp,note) in M.items():
     rows.append(dict(rank=rk,tier=t,channel=s.get('name') or k,url=url,channel_id=cid,type=typ,listed_by='owner' if k.startswith('src_') else 'new (NexLev/search)',
         subs=subs.get(cid,'') or subs.get(h,''),videos_total=s.get('total'),videos_checked=s.get('checked'),keep=s.get('keep',0),maybe=s.get('maybe',0),reject=s.get('reject',0),
         keep_median_views=s.get('keep_median',0),keep_total_views=s.get('keep_views',0),side=s.get('side',''),latest_keep=s.get('latest',''),competitor_usage=comp,note=note))
-rows.sort(key=lambda r:(r['tier'],r['rank']))
+rows.sort(key=lambda r:(r['tier'],r['rank'],-(r['keep'] or 0)))
 AUD={}
 for l in open(W+'source_audit.jsonl'):
     o=json.loads(l); AUD[o.get('channel_id')]=o
 for n,r in enumerate(rows,1):
     r['rank']=n; a=AUD.get(r['channel_id']) or {}
-    r['origin']=a.get('origin',''); r['audit_evidence']=a.get('evidence','')
+    o2=NS.get(r['channel_id']) or {}
+    r['origin']=a.get('origin','') or o2.get('origin',''); r['audit_evidence']=a.get('evidence','') or o2.get('evidence','')
     if not r['subs'] and a.get('subs'): r['subs']=a.get('subs')
 with open(OUT+'sources_ranked.csv','w',newline='') as f:
     w=csv.DictWriter(f,list(rows[0].keys())); w.writeheader(); w.writerows(rows)

@@ -14,28 +14,32 @@ full=[r for r in R if (r.get('checked_by') or '').startswith('full-video')]
 FC=collections.Counter(r['decision'] for r in full)
 L=[]
 L.append('# Filter summary — kaunsi videos rakhi, kaunsi bahar\n')
-L.append(f"Kul **{len(R):,} videos** check hui. Result: **{C['KEEP']} KEEP · {C['MAYBE']} MAYBE · {C['REJECT']:,} REJECT**.\n")
-L.append(f"In mein se **{len(full):,} videos** (har POV/mixed candidate) ki **poori video** frame-by-frame check hui (ego lite browser, logged-in): {FC['KEEP']} KEEP · {FC['MAYBE']} MAYBE · {FC['REJECT']} REJECT.\n")
+import csv as _csv
+U=list(_csv.DictReader(open(OUT+'videos_usable.csv')))
+UO=sum(1 for u in U if u['found_via']=='original channel')
+L.append(f"Kul **{len(set(r['channel_key'] for r in R))} channels, {len(R):,} videos** check hui. GoPro combat mili: **{C['KEEP']} KEEP · {C['CLIP']} CLIP · {C['MAYBE']} MAYBE** ({C['REJECT']:,} REJECT = interview/news/doc/drone/promo).\n")
+L.append(f"**Use-ready list `videos_usable.csv`: {len(U):,} videos** — {UO} original channels se + {len(U)-UO} re-upload channels se jinki asli unit description se trace ho gayi (credit + link saath).\n")
+L.append(f"In mein se **{len(full):,} videos** (har POV/mixed candidate) ki **poori video** frame-by-frame check hui (ego lite browser, logged-in): {FC['KEEP']} KEEP · {FC['CLIP']} CLIP · {FC['MAYBE']} MAYBE · {FC['REJECT']:,} REJECT.\n")
 L.append('''## Kaise check kiya (title par bharosa nahi)
 1. **Har video:** title + length + thumbnail → category (POV combat / mixed / drone / documentary / interview / soldier story / news / montage-promo / other). Saaf non-POV (interview, news, documentary, drone) yahin REJECT.
 2. **Har POV / mixed candidate** → ego lite browser (YouTube logged-in) se watch page: views, date, subtitles + **poori video ke storyboard sheets** (start se end tak ~600 chhote frames + 4 bade frame-sheets).
 3. **Strict commentary judge** (Stage C) har video par: POV share, combat share, interview/drone/graphics share, sabse lamba lagataar POV-combat hissa, face-cam/reaction overlay, burned subtitles → `commentary_score` 1-10.
    - **KEEP** = POV ≥55%, combat ≥45%, interviews ≤15%, score ≥7 (10-25 min commentary utha sakti hai).
-   - **MAYBE** = kaam ke hisse hain lekin mix, ya chhota strong clip (multi-clip compilation ke liye).
+   - **CLIP** = chhota (<5 min) strong POV combat clip — compilation (W06) / Shorts (W07) ke liye.\n   - **MAYBE** = kaam ke hisse hain lekin doc/interview mix ya low-intensity — POV segments kaat ke.
    - **REJECT** = promo/training/non-combat, documentary/interview mix, drone-only, face-cam reaction, bohat chhota.
 4. Har row mein `checked_by`, `commentary_score`, `pov_share`, `combat_share`, `longest_pov_run`, `channel_origin` aur `reason` likha hai. Videos ki files download nahi ki — sirf metadata aur frames.
 5. Main ne random KEEP/REJECT ke frames khud dekh kar judge verify kiya.
 ''')
-L.append('**Files:** `videos_keep.csv` = use-ready (sirf original sources) · `videos_maybe_cut_segments.csv` = segments kaatne wali · `videos_keep_from_aggregators.csv` = repost/competitor channels ki KEEP (original dhoondho) · `source_audit.csv` = channel origin evidence.\n')
+L.append('**Files:** `videos_usable.csv` = SAB use-ready (original + traced) · `videos_keep.csv` = use-ready (sirf original sources) · `videos_maybe_cut_segments.csv` = segments kaatne wali · `videos_keep_from_aggregators.csv` = repost/competitor channels ki KEEP (original dhoondho) · `source_audit.csv` = channel origin evidence.\n')
 L.append('## Har channel\n')
-L.append('| Channel | Origin (audit) | Checked | Full-video checked | KEEP | MAYBE | Avg KEEP score | Top KEEP views |')
+L.append('| Channel | Origin (audit) | Checked | Full-video checked | KEEP+CLIP | MAYBE | Avg score | Top views |')
 L.append('|---|---|---|---|---|---|---|---|')
 by=collections.defaultdict(list)
 for r in R: by[r['channel_key']].append(r)
 rows=[]
 for s in S:
     rs=by.get(s['key'],[])
-    k=[r for r in rs if r['decision']=='KEEP']; m=[r for r in rs if r['decision']=='MAYBE']
+    k=[r for r in rs if r['decision'] in ('KEEP','CLIP')]; m=[r for r in rs if r['decision']=='MAYBE']
     fv=[r for r in rs if (r.get('checked_by') or '').startswith('full-video')]
     sc=[r['commentary_score'] for r in k if r.get('commentary_score')]
     org=(AUD.get(s['id']) or {}).get('origin','')

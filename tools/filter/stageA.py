@@ -1,5 +1,5 @@
 import json,glob,os,re,base64,sys,time,concurrent.futures as cf,urllib.request
-RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources','raw')
+RAW=os.path.expanduser('~/Documents/Remotion/war-studio/sources/raw')
 TH=os.environ.get('WORK','work')+'/thumbs'
 OUT=os.environ.get('OUT',os.environ.get('WORK','work')+'/stageA.jsonl')
 KEY=os.environ['VISION_API_KEY']  # export VISION_API_KEY=... in your shell. NEVER commit keys.
@@ -11,13 +11,14 @@ if os.path.exists(OUT):
         except: pass
 vids=[]
 PAT=os.environ.get('PAT','src_'); CAP=int(os.environ.get('CAP','100000'))
-for f in sorted(glob.glob(RAW+'/'+PAT+'*.json')):
+for f in sorted(sum([glob.glob(RAW+'/'+pt+'*.json') for pt in PAT.split(',')],[])):
     ch=os.path.basename(f)[:-5].replace('src_','')
     es=json.load(open(f)).get('entries') or []
     if len(es)>CAP:
         es=es[:50]+sorted(es[50:],key=lambda e:-(e.get('view_count') or 0))[:CAP-50]
     for e in es:
-        if e['id'] in done: continue
+        if e['id'] in done or (e.get('duration') or 0)<int(os.environ.get('MINDUR','0')): continue
+        if not os.path.exists(f"{TH}/{e['id']}.jpg"): continue
         vids.append(dict(id=e['id'],title=e.get('title'),dur=e.get('duration'),channel=ch))
 # dedupe (sinyor duplicate)
 seen=set();V=[]
@@ -62,7 +63,7 @@ def call(batch):
     print('FAIL',batch[0]['id'],err,flush=True); return []
 B=[V[i:i+12] for i in range(0,len(V),12)]
 n=0
-with cf.ThreadPoolExecutor(8) as ex, open(OUT,'a') as fo:
+with cf.ThreadPoolExecutor(int(os.environ.get('PAR','8'))) as ex, open(OUT,'a') as fo:
     for res in ex.map(call,B):
         for r in res: fo.write(json.dumps(r,ensure_ascii=False)+'\n')
         fo.flush(); n+=1
