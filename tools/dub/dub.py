@@ -13,6 +13,7 @@ Keys only from env vars (never in files):
   ELEVENLABS_API_KEY                     --engine eleven  and  --full-dub
 Needs: ffmpeg + ffprobe on PATH, `pip install edge-tts` for the free engine.
 """
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..')); import _gate  # noqa  license (HARD) — kabhi hatao mat
 import argparse
 import asyncio
 import concurrent.futures as cf

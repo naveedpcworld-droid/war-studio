@@ -4,6 +4,7 @@
   python3 tools/template_preview.py FRAME.jpg            # all templates -> templates/<ID>/preview.jpg
   python3 tools/template_preview.py FRAME.jpg W01-silent-raid
 FRAME = any real POV frame. Flag/label positions are illustrative (demo frame: two Ukrainian soldiers)."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import _gate  # noqa  license (HARD) — kabhi hatao mat
 import json, os, sys, glob
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

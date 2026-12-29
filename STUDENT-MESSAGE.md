@@ -20,12 +20,15 @@ Aur sab *faceless* — na chehra, na apni awaaz zaroori. Market abhi khula hai! 
 🗣️ Kisi bhi zabaan mein dub + usi zabaan ke captions
 🔄 Har hafte nayi videos + naye channels khud add
 
-🚀 *Shuru kaise karo (bas 1 kaam):*
-Claude Code kholo aur ye likh kar paste karo 👇
+🚀 *Shuru kaise karo (2 minute):*
+1️⃣ Ye page kholo aur *course wali email* daalo 👇
+https://war-studio-license.naveedpcworld.workers.dev/get
+2️⃣ Tumhe apni *WS- key* + aik setup message milega → "Message copy karo" dabao
+3️⃣ Claude Code kholo aur wo message paste kar do. Bas! 🎉
 
-*Ye repo set up karo aur mujhe samjhao: https://github.com/naveedpcworld-droid/war-studio*
+Claude khud repo le aayega, key lagayega, aur phir tumhe samjhayega ke ye repo kya hai, kaisi videos banni hain aur competitors kaun hain. Phir likho: *"war video banao"* 🎖️
 
-Claude khud repo le aayega aur tumhe samjhayega ke ye kya hai, kaisi videos banni hain aur competitors kaun hain. Phir bas likho: *"war video banao"* 🎖️
+🔑 Aik key = aik PC. Naya PC ho to teacher se reset karwao.
 
 ⚠️ *2 rules:* footage sirf asli unit ki + description mein credit. Competitors ki footage kabhi nahi — sirf unka style 💯
 

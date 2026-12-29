@@ -20,6 +20,7 @@ job.json (all coordinates are 0-1 fractions of the 1280x720 canvas):
   "badge":  "PART 1"
 }
 """
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import _gate  # noqa  license (HARD) — kabhi hatao mat
 import json, os, sys, math
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
