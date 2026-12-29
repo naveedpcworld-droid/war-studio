@@ -5,7 +5,7 @@ Tool 2 cheezein deta hai:
 1. **Dubbed narration audio** (`narration_<lang>.mp3`): poori video jitni lambi, har line apne waqt par.
 2. **Captions usi language mein** (`narration_<lang>.srt` + soldiers ki baat ke liye `subs_<lang>.srt`).
 
-Phir ye files **React Video Editor Pro** mein lagao (English narration track hata kar ye mp3 + srt), ya `--burn` se seedha final mp4 bana lo.
+Asaan tareeqa: narration seedha target zabaan mein likho aur `tools/build/make_video.py` (`"lang": "de"`) se video banao. Ya ye files `--burn` se seedha final mp4 mein lagao.
 
 ## Kaise kaam karta hai
 1. English narration SRT ki har line LLM se translate hoti hai (25-25 lines ke batch). Lines ki ginti aur timing bilkul wahi rehti hai. Translation bolne wali, natural, aur English jitni lambi taake time mein fit ho.
@@ -50,7 +50,7 @@ python3 tools/dub/dub.py --srt projects/x/narration_en.srt --lang hi --out proje
 python3 tools/dub/dub.py --srt projects/x/narration_en.srt --subs projects/x/subs_en.srt \
   --lang ur --out projects/x/dub_ur/ --burn projects/x/video_en_no_narration.mp4
 ```
-`--burn` wali video mein **English narration nahi honi chahiye** (sirf footage ki asli awaaz + music), warna dono narrations sunai dengi. RVE se "narration off" export karo.
+`--burn` wali video mein **English narration nahi honi chahiye** (sirf footage ki asli awaaz + music), warna dono narrations sunai dengi. 
 
 Kaam ki options: `--voice es-ES-AlvaroNeural` (doosri edge awaaz, list: `edge-tts --list-voices`) · `--rate +5%` · `--duck 0.3` · `--wav` · `--font "Noto Sans"` / `--fontsdir <folder>`.
 

@@ -26,3 +26,12 @@ __pycache__/
 
 # ChatGPT test outputs (final examples thumbnails/examples/ mein jpg)
 thumbnails/gpt-test/*.png
+# student tools / outputs (kabhi commit nahi)
+thumbnail-gpt/node_modules/
+thumbnail-gpt/browser/
+thumbnail-gpt/config.json
+thumbnail-gpt/out/*
+!thumbnail-gpt/out/.gitkeep
+thumbnail-gpt/refs/*
+!thumbnail-gpt/refs/.gitkeep
+projects/

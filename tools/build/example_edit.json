@@ -1,0 +1,17 @@
+{
+ "source": "https://www.youtube.com/watch?v=UXM3HjCuP7E",
+ "template": "W01", "lang": "en", "format": "16:9",
+ "channel_name": "Frontline Files",
+ "credit": "Original footage: 3rd Assault Brigade (Ukraine) — youtube.com/@ab3army",
+ "cold_open": [ {"in":"00:17","out":"00:20","sub":"Go-go-go! Into the trench!","flag":"ua"},
+                {"in":"00:26","out":"00:28.5","sub":"On the top!","flag":"ua"} ],
+ "title_card": {"text":"DAWN — EASTERN UKRAINE", "secs":2},
+ "segments": [ {"in":"00:05","out":"00:30"}, {"in":"01:00","out":"01:20"} ],
+ "narration": [ {"src":"00:06","text":"Before dawn, a small assault group moves toward a Russian trench line."},
+                {"src":"01:02","text":"Now the hard part begins: clearing the trench, one corner at a time."} ],
+ "subs": "subs_en.srt",
+ "labels": [ {"src":"00:12","dur":2,"text":"(trench line)"} ],
+ "flags": [ {"src":"01:05","dur":3,"code":"ru","x":0.65,"y":0.25} ],
+ "blur": [ {"src":"01:10","dur":3,"box":[0.4,0.4,0.2,0.2]} ],
+ "outro": {"text":"Subscribe for the next mission.", "secs":3}
+}

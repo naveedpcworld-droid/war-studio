@@ -80,4 +80,4 @@ Naya look: koi folder copy karo → `templates/S01-mera/template.json` edit karo
 - Kam az kam 30-40% hamari apni value: narration, map, flags, zoom, freeze breakdown. Sirf re-upload = reused content (monetization risk).
 
 ## Build kahan karna hai
-Owner ka hard rule: har video **React Video Editor Pro** (`react-video-editor-pro/`, http://localhost:3000) mein banti hai. Ye templates usi editor ke liye style spec hain: intro card, subtitle style, flag overlays, zoom marks, grade.
+Har video **FFmpeg** se banti hai: `tools/build/make_video.py` (`tools/build/README.md`). Template ka grade, subtitle style, intro card aur `highlight_open` tool khud parhta hai; edit.json mein `"template": "W01"` likho.

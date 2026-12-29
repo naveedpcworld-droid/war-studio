@@ -6,6 +6,9 @@ Student ka message "War Studio setup karo" / GitHub link / `WS-XXXX-XXXX-XXXX` k
    (git na ho: Mac `xcode-select --install`, Windows `winget install Git.Git`; phir bhi na chale to student ke message wala
    `.../tool?k=WS-...` ZIP link utaar kar unzip, folder `war-studio`). Pehle se ho to `git pull`. Phir is folder mein aao.
    Python na ho to install karo (Mac `brew install python`, Windows `winget install Python.Python.3.12`).
+   Phir `python3 CHECK-MY-PC.py --fix` (ffmpeg, yt-dlp, edge-tts, faster-whisper, pillow) jab tak sab ✅ na ho.
+   Thumbnail tool: `cd thumbnail-gpt && npm install && node open.js` (Node na ho: Mac `brew install node`, Windows
+   `winget install OpenJS.NodeJS`) → student us Chrome window mein **apna** ChatGPT login kare.
 2. **License (HARD):** message mein `WS-` key ho to `python3 tools/license.py activate <key>`. Key na ho to student ko bolo:
    key page `https://war-studio-license.naveedpcworld.workers.dev/get` par **course wali email** daalo → key + setup message
    milega, yahan paste karo. **Key ke baghair koi kaam nahi** (na videos suggest, na script). `tools/license.py` /
@@ -30,8 +33,8 @@ Student ka message "War Studio setup karo" / GitHub link / `WS-XXXX-XXXX-XXXX` k
      - San English — https://www.youtube.com/channel/UC8Cp-nFoMwrwqpDxiMEccXA (documentary style)
      - Trench Clock — https://www.youtube.com/channel/UCkkN9kTMVjoDJuw8_raLTgg (sirf 8 videos, 678K — naya channel bhi chal raha hai)
      Poori list + "ye kya karte hain → tum kya karo": `analysis/COMPETITORS-FOR-STUDENTS.md`.
-   - **Kaam kaise hoga (3 step):** (1) tum batao kaunsa format + topic → (2) main video chunta hoon, script, edit specs,
-     thumbnail aur title banata hoon → (3) tum edit karke upload. Bas likho **"war video banao"**.
+   - **Kaam kaise hoga (3 step):** (1) tum batao kaunsa format + topic → (2) main video chunta hoon, script likhta hoon aur
+     **FFmpeg se poori final video bana deta hoon** (cold open, narration, subtitles, flags) + thumbnail + title → (3) tum upload karo. Bas likho **"war video banao"**.
    - **2 rules:** footage sirf asli unit se + description mein credit. Competitors ki footage kabhi nahi.
 4. Phir poochho: "Kaunsi video se shuru karein? Long, Shorts ya compilation?" — aur `videos_usable.csv` se 3 tayyar ideas
    (KEEP, commentary_score 8+, title + link) suggest karo.
@@ -44,7 +47,7 @@ Owner Roman Urdu mein baat karte hain. Short replies do.
 - **Footage sirf original sources se** (`sources/SOURCES-RANKED.md`, Tier 1-3). Competitors (Sinyor, San English, Brothers In Arms, Cappy, War Vault, UaWarrior…) ki footage **kabhi nahi**, sirf unka style.
 - **Sirf `sources/videos_usable.csv` ki videos** (KEEP = full video, CLIP = compilation/Shorts, MAYBE = segments kaato). Re-upload wali row mein `credit_original` ki asli unit se footage lo aur usi ko credit do. REJECT (documentary, interview, story, news, drone-only, promo) use mat karo. Har KEEP ka faisla poori video ke storyboard (~600 frames, ego lite browser) se hua hai — `commentary_score` 7+ pehle. Doubt ho to frames dekh kar khud confirm karo.
 - **Koi API key, token, .env, email ya owner ki private info repo mein nahi.** Commit se pehle: `git grep -nE "sk-|AIza|ghp_|token|@gmail"`.
-- Video build sirf **React Video Editor Pro** mein (Remotion folder ka editor-build-rule). Bulk mein video files download mat karo, sirf wahi video jis par kaam ho raha hai.
+- **Final video FFmpeg se banti hai:** `tools/build/make_video.py projects/<naam>/edit.json` (koi editor nahi). Bulk mein video files download mat karo, sirf wahi video jis par kaam ho raha hai.
 - Flag/unit/side sach hone chahiye (armband + source description). Lashen/chehre blur.
 - Description mein credit: "Original footage: <unit> — <channel link>. Used for commentary, analysis and education."
 
@@ -59,9 +62,9 @@ Owner Roman Urdu mein baat karte hain. Short replies do.
 1. Owner se poochho: format (long / Shorts / compilation, `FORMATS.md`), template (W01 default, W09 compilation, W07/W10 Shorts), language (English default, dub optional) + topic/angle (foreign volunteers, trench clearing, surrender, armor). Ya `videos_usable.csv` se top 5 suggest karo (KEEP, commentary_score, views, en_subs=yes pehle). W06/W07 ke liye CLIP rows.
 2. Source video: description lo + **soldier subtitles banao** (`tools/subs/soldier_subs.py`, video ki zabaan mein). Timeline banao: contact, grenade, surrender, wounded moments.
 3. Script: `analysis/COMMENTARY-DNA.md` 7 beats. Narration ~30-40%, punchy moments par chup.
-4. Edit specs: `templates/<ID>/template.json`.
-5. Thumbnail: **ChatGPT `@thumbnail-gpt` tool** se, competitor thumbnail + source frame `--ref` (`thumbnails/THUMBNAIL-STYLES.md`). 16:9, khud judge + `--change`. 2-3 options do. (`tools/thumbnail.py` sirf rough mock.)
-6. Title + description + tags (`analysis/COMPETITORS.md` §5).
+4. **Video banao (FFmpeg, koi editor nahi):** `projects/<naam>/edit.json` likho (format `tools/build/make_video.py` ke upar / `tools/build/example_edit.json`): template, cold_open (20-45s best moments + starred gaali sub + flag), title_card, segments, narration (video ki zabaan mein, source "mm:ss" par), subs, labels, flags, blur, outro. Phir `python3 tools/build/make_video.py projects/<naam>/edit.json --preview` → 6-8 frames nikaal kar khud dekho (subtitles, flags, blur, narration takraav) → theek karo → bina `--preview` final 1080p. Shorts: alag edit.json `"format": "9:16"`. Student ko final MP4 ka path do.
+5. Thumbnail: `thumbnail-gpt/` (student ka apna ChatGPT): `node thumbnail-gpt/thumb.js "PROMPT" --ref <competitor thumb> --ref <source frame> --out projects/<naam>/`. 16:9, khud judge + `--change`. 2-3 options do. Wording `thumbnails/THUMBNAIL-STYLES.md` (starred slang, "war history documentary commentary"). (`tools/thumbnail.py` sirf rough mock.)
+6. Title + description + tags (`analysis/COMPETITORS.md` §5) + credit line.
 
 ## Files
 `sources/` ranked list + per-video keep/reject (wajah ke saath) · `analysis/` competitors, trends, commentary DNA, competitor CSV, thumbnail sheets ·

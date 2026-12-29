@@ -18,7 +18,7 @@ Asli helmet-cam / GoPro war footage par English commentary videos (faceless). Lo
    - Tier 4 (faceless repost) se footage kabhi nahi uthani. Hamesha asli unit se lo.
 3. **Template chuno:** `templates/TEMPLATES.md`, 20 editing templates hain (sab mein highlight cold open, 10/15/20 min presets). Default **W01**. Compilations ke liye **W09**, Shorts ke liye **W07**, vertical compilation ke liye **W10**.
 4. **Script likho:** `analysis/COMMENTARY-DNA.md` ka 7-beat formula. Facts sirf source video ke description/subtitles se lo.
-5. **Edit karo:** React Video Editor Pro mein (`react-video-editor-pro/`, localhost:3000), template ki specs ke saath.
+5. **Video banao (FFmpeg):** Claude `projects/<naam>/edit.json` likhta hai (cold open, segments, narration, labels, blur), phir `python3 tools/build/make_video.py projects/<naam>/edit.json` → final MP4. Tareeqa: `tools/build/README.md`.
 6. **Thumbnail banao:** ChatGPT `@thumbnail-gpt` se. 10 styles hain (`thumbnails/THUMBNAIL-STYLES.md`) aur asli examples `thumbnails/examples/` mein. Har thumbnail par ek starred slang quote lagao ("F*CK! CONTACT!").
 7. **Dub karo (optional):** dusri zabaan mein proper dub + usi zabaan mein captions: `tools/dub/README.md`.
 8. **Title likho:** `FORMATS.md` ke title formulas + `@source` credit. Description mein source unit ka link do.
