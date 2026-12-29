@@ -653,6 +653,7 @@ def main():
     ap = argparse.ArgumentParser(description="Dub an English narration SRT into another language + captions.")
     ap.add_argument("--srt", help="English narration SRT (gets translated + voiced)")
     ap.add_argument("--subs", help="English soldier-speech subtitle SRT (translated only, never voiced)")
+    ap.add_argument("--subs-only", metavar="SRT", help="sirf soldiers ke subtitles translate karo (koi narration / awaaz nahi) -> subs_<lang>.srt")
     ap.add_argument("--lang", required=True, help="target language code: " + ",".join(LANGS))
     ap.add_argument("--out", required=True, help="output folder, e.g. projects/x/dub_es/")
     ap.add_argument("--engine", choices=["edge", "eleven"], default="edge")
@@ -683,6 +684,17 @@ def main():
 
     if a.full_dub:
         full_dub(a.full_dub, lang, out, a.speakers, a.watermark)
+        return
+    if a.subs_only:
+        need_env("LLM_API_KEY", "needed for translation")
+        cues = read_srt(a.subs_only)
+        if not cues:
+            die(f"No cues found in {a.subs_only}")
+        total = max(c["end"] for c in cues) + 0.5
+        slots = {c["i"]: max(0.2, (cues[k + 1]["start"] if k + 1 < len(cues) else total) - c["start"]) for k, c in enumerate(cues)}
+        translate_cues(cues, lang, "subs", slots)
+        write_srt(out / f"subs_{lang}.srt", cues, key="tr")
+        log(f"✓ {out / f'subs_{lang}.srt'}")
         return
     if not a.srt:
         die("--srt is required (or use --full-dub VIDEO)")

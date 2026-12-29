@@ -73,6 +73,16 @@ Narration = runtime ka kitna hissa narrator bolta hai. **Kam az kam 30% hamari a
 W11-W20 ka ratio `templates/TEMPLATES.md` mein hai: W11/W12 30-35%, W13/W15 35-40%, W16 20-25%, W19 25-30%. **Har long video 20-45s highlight cold open se shuru hoti hai**, aur us cold open ke andar narration sirf 1 hook line hoti hai.
 Script formula: `analysis/COMMENTARY-DNA.md`.
 
+## Soldiers ki baat ke subtitles (har video, HARD)
+Soldier jis bhi zabaan mein bolein (Ukrainian, Russian, Georgian…), unki baat **screen par translate ho kar** likhi aati hai, **video ki zabaan mein**:
+- English channel → English subtitles · German channel → German · Spanish → Spanish · Urdu → Urdu.
+- `python3 tools/subs/soldier_subs.py <youtube-url> --out projects/<x>/ --lang de`
+  1. YouTube par insaan ke likhe English subs hon (ab3army, Azov, UNITED24) → wahi lete hain.
+  2. Na hon → Whisper audio sun kar seedha English likhta hai.
+  3. `--lang` English nahi → English SRT DeepSeek se us zabaan mein translate (`tools/dub/dub.py --subs-only`).
+- Gaaliyan stars ke saath (F*CK, SH*T, B*TCH). Beep nahi.
+- Narration ke captions alag (agar template mein hon). Soldiers ki line ke aage flag 🇺🇦/🇷🇺.
+
 ## Language / dub
 Har video ko dusri zabaan mein bhi nikala ja sakta hai, jaise Spanish, Hindi, Urdu, Arabic, Portuguese, Indonesian, German, French, Russian aur Turkish. Iske 2 hisse hain:
 1. **Proper dub:** narration usi language mein, sahi timing par, aur original soldier audio neeche chalta rahe.

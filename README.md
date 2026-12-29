@@ -30,6 +30,7 @@ Format Brothers In Arms Global / Sinyor Military / San English jaisa hai, footag
 | `sources/external_videos.csv` | **YouTube ke bahar** (archive.org, Wikimedia Commons, ArmyInform, DVIDS): 124 KEEP + 151 MAYBE, license column ke saath (public domain / CC BY) — `tools/external/` |
 | `sources/new_channels_2026-12-29.csv` | 48 naye original unit / own-footage channels (KRAKEN, Sheikh Mansur, Incognito 54th, ChosenCo, BVC…) — inki videos judge ho chuki (DeepSeek) |
 | `sources/compilation_picks.csv` | Usable videos theme ke saath (close_call, grenade, surrender, trench, foreigners…), compilations ke liye (`tools/compile/themes.py`) |
+| `tools/subs/` | **Soldiers ki baat → subtitles** video ki zabaan mein (English / German / koi bhi), YouTube subs ya Whisper |
 | `tools/dub/` | **Dub + captions** kisi bhi language mein (free edge-tts ya ElevenLabs; ElevenLabs full dub) |
 | `tools/weekly/` | **Weekly refresh:** nayi videos + naye channels (ego lite search), judge, update, push. Log: `sources/WEEKLY-LOG.md`, naye channels: `sources/new_channels_weekly.md` |
 | `tools/thumbnail.py` | Rough thumbnail mock (Pillow). **Final thumbnail ChatGPT `@thumbnail-gpt` se** |
