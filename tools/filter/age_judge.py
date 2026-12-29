@@ -40,12 +40,12 @@ def call(i):
     if len(fr)<2: print('NOFRAMES',i,flush=True); return None
     txt=P%dict(title=j.get('title'),channel=j.get('channel'),dur=j.get('duration'),views=j.get('view_count'),desc=(j.get('description') or '')[:500].replace('\n',' '))
     content=[{"type":"text","text":txt}]+[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+b64(p)}} for p in fr]
-    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":2000}).encode()
+    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":int(os.environ.get("VISION_MAX_TOKENS","2000"))}).encode()
     err=None
     for att in range(4):
         try:
             r=urllib.request.Request(URL,body,{"Content-Type":"application/json","Authorization":"Bearer "+KEY})
-            t=json.load(urllib.request.urlopen(r,timeout=180))['choices'][0]['message']['content']
+            t=json.load(urllib.request.urlopen(r,timeout=180))['choices'][0]['message']; t=(t.get('content') or t.get('reasoning') or '')
             o=json.loads(t[t.find('{'):t.rfind('}')+1]); o['id']=i; o['method']='age_restricted_4frames'; o['n_sheets']=len(fr); return o
         except Exception as e: err=e; time.sleep(3+5*att)
     print('FAIL',i,err,flush=True); return None

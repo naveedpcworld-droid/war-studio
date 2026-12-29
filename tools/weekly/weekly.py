@@ -188,12 +188,13 @@ def judge(dry):
         a = A.get(i); dur = e.get('duration') if e.get('duration') is not None else 60
         if not a: continue
         if (a.get('cat') in ('POV_COMBAT', 'MIXED') and dur >= 20) or (a.get('cat') == 'POV_NONCOMBAT' and dur >= 60) or (a.get('cat') in ('DOCUMENTARY', 'STORY') and dur >= 900):
-            if i not in have: C.append(i)
-    open(f'{WORK}/wk_ids.txt', 'w').write('\n'.join(C) + '\n')
-    log('candidates', len(C))
+            C.append(i)
+    need = [i for i in C if i not in have]  # storyboard pehle se ho to dobara ego mat chalao (resume)
+    open(f'{WORK}/wk_ids.txt', 'w').write('\n'.join(need) + '\n')
+    log('candidates', len(C), 'need storyboard', len(need))
     if C:
-        sh(['bash', os.path.join(FIL, 'ego_run.sh'), f'{WORK}/wk_ids.txt', f'{WORK}/fv_detail', '1', str(len(C) + 10), '6', '1200'])
-        sh([sys.executable, os.path.join(FIL, 'stageC.py'), f'{WORK}/fv_detail', f'{WORK}/stageC.jsonl'], env={'PAR': '12'})
+        if need: sh(['bash', os.path.join(FIL, 'ego_run.sh'), f'{WORK}/wk_ids.txt', f'{WORK}/fv_detail', '1', str(len(need) + 10), '6', '1200'])
+        sh([sys.executable, os.path.join(FIL, 'stageC.py'), f'{WORK}/fv_detail', f'{WORK}/stageC.jsonl'], env={'PAR': os.environ.get('PAR', '12')})
         age = [i for i in C if os.path.exists(f'{WORK}/fv_detail/{i}.json') and
                json.load(open(f'{WORK}/fv_detail/{i}.json')).get('playability') in ('AGE_CHECK_REQUIRED', 'CONTENT_CHECK_REQUIRED')]
         done = {o['id'] for o in jl(f'{WORK}/stageC_age.jsonl')}

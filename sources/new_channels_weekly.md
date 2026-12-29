@@ -55,3 +55,6 @@
 - · [FRANCE 24 English](https://www.youtube.com/channel/UCQfwfsi5VrQ8yKZ-UWmAEFg) · OTHER · Other · GoPro ~0% · Mainstream international television news network covering global politics and current events, not combat footage. · e.g. https://www.youtube.com/watch?v=d6zUMOG8v9w
 - · [Aslt_ASU](https://www.youtube.com/channel/UCqiKtbJU5SIBlR-asdZ-oFQ) · COMMENTARY_OR_REACTION · Ukraine · GoPro ~100% · Independent analytical channel providing tactical breakdowns and 3D map reconstructions over public POV combat footage. · e.g. https://www.youtube.com/watch?v=Flo1GHCb8gc
 - · [PopThunder](https://www.youtube.com/channel/UCHzUg_TEAGJw-N5cxsKGkdg) · OTHER · Other · GoPro ~0% · Gaming channel exclusively uploading War Thunder video game gameplay and commentary, not real combat footage. · e.g. https://www.youtube.com/watch?v=IP0g0OTVKnQ
+
+## 2026-12-29
+- (discovery off / kuch nahi mila)

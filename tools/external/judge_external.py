@@ -112,7 +112,7 @@ def call(it, frames):
     for p in frames:
         content.append({"type": "image_url", "image_url": {"url": f"data:{mime(p)};base64," + base64.b64encode(open(p, 'rb').read()).decode()}})
     body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": content}], "temperature": 0.1,
-                       "reasoning_effort": "low", "max_tokens": 1500}).encode()
+                       "reasoning_effort": "low", "max_tokens": int(os.environ.get("JUDGE_MAX_TOKENS", "3000"))}).encode()
     last = None
     for a in range(4):
         try:

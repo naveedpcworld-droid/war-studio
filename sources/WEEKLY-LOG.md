@@ -16,6 +16,14 @@
 
 ## 2026-12-29 — extra round (owner: "500-1000 aur dhoondo")
 - YouTube deep search (ego lite, 743 searches: brigades 1-160, unit names, own-footage): 970 naye channels audit → **48 original** (`new_channels_2026-12-29.csv`), + 2,294 nayi video ids.
-- Pipeline: 2,793 nayi videos → thumbnail triage → **812 candidates** → poori storyboard ego lite se ban chuki (`war-studio-work/fv_detail`). **Final judge (stageC) ruka hua hai: OpenLux vision credit khatam.** Credit aate hi: `python3 tools/weekly/weekly.py --import-channels <WORK>/discoverA/import_channels.jsonl --import-videos <WORK>/discoverA/import_videos.jsonl --only-import --no-discover --prefix add3_` (thumbs + storyboards cache se, sirf judge chalega).
+- Pipeline: 2,793 nayi videos → thumbnail triage → **812 candidates** → poori storyboard ego lite se ban chuki (`war-studio-work/fv_detail`). Final judge DeepSeek (OpenRouter) se hua → usable **1593 → 1703** (neeche). Credit aate hi: `python3 tools/weekly/weekly.py --import-channels <WORK>/discoverA/import_channels.jsonl --import-videos <WORK>/discoverA/import_videos.jsonl --only-import --no-discover --prefix add3_` (thumbs + storyboards cache se, sirf judge chalega).
 - YouTube ke bahar (`external_videos.csv`): archive.org 1,818 + Commons 427 + DVIDS 258 + ArmyInform 3 judge → **106 KEEP + 87 MAYBE**. ~2,450 archive.org/ArmyInform items abhi unjudged (`tools/external/judge_external.py` resume karta hai).
 - Har tool ab `VISION_MODEL` + `VISION_URL` env se koi bhi OpenAI-compatible vision provider le sakta hai.
+
+## 2026-12-29
+- Nayi videos check: 1262 → KEEP 45 · CLIP 64 · MAYBE 70 · REJECT 2413
+- videos_usable.csv: 1593 → **1703**
+- Naye original channels add: 48 (report: `new_channels_weekly.md`)
+- Competitor videos naye: 3
+- Total rows: 54252 ({'KEEP': 648, 'REJECT': 52038, 'MAYBE': 496, 'CLIP': 1070})
+- YouTube ke bahar (DeepSeek se baqi items bhi judge): archive.org 4,126 + Commons 435 + ArmyInform 143 + DVIDS 258 → **124 KEEP + 151 MAYBE** (`external_videos.csv`).
