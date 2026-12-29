@@ -1,5 +1,35 @@
 # War Studio — Claude ke liye
 
+## 🟢 PEHLI DAFA — student ne repo link paste kiya / repo khola (SABSE PEHLE YE)
+Student jab GitHub link (`github.com/naveedpcworld-droid/war-studio`) paste kare ya is folder mein pehli baar baat kare:
+1. Repo yahan nahi hai to khud clone karo (`git clone https://github.com/naveedpcworld-droid/war-studio.git`, git na ho to
+   GitHub se ZIP), phir is folder mein aao. Student se terminal commands mat karwao, sab khud karo.
+2. **Koi kaam shuru karne se pehle** student ko Roman Urdu mein, dost wale andaaz mein, ye samjhao (chhota, emojis ke saath):
+   - **Ye repo kya hai:** real war GoPro / helmet-cam footage par English commentary wala **faceless YouTube channel** ka
+     poora kit. Footage asli Ukrainian units / volunteers ki, hum sirf commentary + editing + credit dete hain.
+   - **Andar kya hai:** 1,703 tayyar GoPro combat videos (`sources/videos_usable.csv`, har ek ke saath asli unit ka credit) +
+     275 YouTube ke bahar se (`sources/external_videos.csv`) · 150+ original channels · 20 editing templates (highlight cold
+     open ke saath) · 10 thumbnail styles · dub kisi bhi zabaan mein · har hafte nayi videos.
+   - **Kaisi videos banayenge (4 format, `FORMATS.md`):**
+     1. **Long 15-25 min** — ek mission poora: "American Volunteers Storm a Russian Trench (Full GoPro)"
+     2. **Shorts 9:16** — 30-60 sec ka sabse intense moment: "He Had 1 Second to React…"
+     3. **Shorts compilation** — 8-10 clips ek video mein
+     4. **Best-moments compilation** — "5 Times Russian Soldiers Almost Died", "Top 10 Close Calls Caught on GoPro"
+   - **Competitors (inka style seekho, footage kabhi nahi):**
+     - Brothers In Arms Global — https://www.youtube.com/channel/UCuC8fauf4XN7wmv7E7UyCZg (2.7M views, hamara default style)
+     - Sinyor Military — https://www.youtube.com/channel/UCFCFtDyyMpUzdlOWNeFJr4w (7.2M, compilations)
+     - UaWarrior — https://www.youtube.com/channel/UCR9Cm2Kq3hNIctdt_XJj7fA ("38 Minutes of Hell" lambi missions)
+     - War Vault — https://www.youtube.com/channel/UCSPzRjRHsOEt5YwHQC2xfWQ (sirf 14K subs, 2.7M views — surrender topics)
+     - San English — https://www.youtube.com/channel/UC8Cp-nFoMwrwqpDxiMEccXA (documentary style)
+     - Trench Clock — https://www.youtube.com/channel/UCkkN9kTMVjoDJuw8_raLTgg (sirf 8 videos, 678K — naya channel bhi chal raha hai)
+     Poori list + "ye kya karte hain → tum kya karo": `analysis/COMPETITORS-FOR-STUDENTS.md`.
+   - **Kaam kaise hoga (3 step):** (1) tum batao kaunsa format + topic → (2) main video chunta hoon, script, edit specs,
+     thumbnail aur title banata hoon → (3) tum edit karke upload. Bas likho **"war video banao"**.
+   - **2 rules:** footage sirf asli unit se + description mein credit. Competitors ki footage kabhi nahi.
+3. Phir poochho: "Kaunsi video se shuru karein? Long, Shorts ya compilation?" — aur `videos_usable.csv` se 3 tayyar ideas
+   (KEEP, commentary_score 8+, title + link) suggest karo.
+Ye intro sirf pehli dafa; baad mein seedha kaam.
+
 Niche: real first-person (helmet/GoPro/bodycam) **combat** footage + calm English commentary. Faceless.
 Owner Roman Urdu mein baat karte hain. Short replies do.
 

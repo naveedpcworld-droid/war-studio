@@ -13,7 +13,8 @@ python3 commons_search.py        # Wikimedia Commons -> commons_items.jsonl
 python3 dvids_search.py          # DVIDS (tag RSS + public video pages) -> dvids_items.jsonl  (slow: polite delays)
 AI_PAGES=80 python3 armyinform_search.py   # ArmyInform (Ukraine MoD, CC BY 4.0) -> armyinform_items.jsonl
 
-export VISION_API_KEY=$(grep -oE 'OPENLUX_API_KEY=\S+' ~/Documents/Remotion/apis/openlux.env | cut -d= -f2- | tr -d "\"'")
+export VISION_API_KEY=<apni OpenRouter key>   # file mein kabhi mat likho
+export VISION_URL=https://openrouter.ai/api/v1/chat/completions VISION_MODEL=deepseek/deepseek-v4.1-flash-1214
 python3 judge_external.py        # sab *_items.jsonl judge -> candidates.jsonl + external_videos.csv
 python3 judge_external.py --csv-only   # sirf CSV dobara
 ```
