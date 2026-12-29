@@ -27,3 +27,17 @@
 - Competitor videos naye: 3
 - Total rows: 54252 ({'KEEP': 648, 'REJECT': 52038, 'MAYBE': 496, 'CLIP': 1070})
 - YouTube ke bahar (DeepSeek se baqi items bhi judge): archive.org 4,126 + Commons 435 + ArmyInform 143 + DVIDS 258 → **124 KEEP + 151 MAYBE** (`external_videos.csv`).
+
+## 2026-12-29
+- Nayi videos check: 0 → KEEP 42 · CLIP 2 · MAYBE 63 · REJECT 4346
+- videos_usable.csv: 1703 → **1751**
+- Naye original channels add: 0 (report: `new_channels_weekly.md`)
+- Competitor videos naye: 2
+- Total rows: 58705 ({'KEEP': 690, 'REJECT': 56384, 'MAYBE': 559, 'CLIP': 1072})
+
+## 2026-12-29
+- Nayi videos check: 31619 → KEEP 6 · CLIP 304 · MAYBE 47 · REJECT 31260
+- videos_usable.csv: 1751 → **2108**
+- Naye original channels add: 0 (report: `new_channels_weekly.md`)
+- Competitor videos naye: 1
+- Total rows: 90322 ({'KEEP': 696, 'REJECT': 87644, 'MAYBE': 606, 'CLIP': 1376})

@@ -17,7 +17,7 @@ Student ka message "War Studio setup karo" / GitHub link / `WS-XXXX-XXXX-XXXX` k
 3. **Phir (license ok hone ke baad)** student ko Roman Urdu mein, dost wale andaaz mein, ye samjhao (chhota, emojis ke saath):
    - **Ye repo kya hai:** real war GoPro / helmet-cam footage par English commentary wala **faceless YouTube channel** ka
      poora kit. Footage asli Ukrainian units / volunteers ki, hum sirf commentary + editing + credit dete hain.
-   - **Andar kya hai:** 1,703 tayyar GoPro combat videos (`sources/videos_usable.csv`, har ek ke saath asli unit ka credit) +
+   - **Andar kya hai:** 2,108 tayyar GoPro combat videos (357 Shorts ke liye tayyar clips bhi) (`sources/videos_usable.csv`, har ek ke saath asli unit ka credit) +
      275 YouTube ke bahar se (`sources/external_videos.csv`) · 150+ original channels · 20 editing templates (highlight cold
      open ke saath) · 10 thumbnail styles · dub kisi bhi zabaan mein · har hafte nayi videos.
    - **Kaisi videos banayenge (4 format, `FORMATS.md`):**

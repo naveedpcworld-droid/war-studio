@@ -16,7 +16,7 @@ Format Brothers In Arms Global / Sinyor Military / San English jaisa hai, footag
 | `sources/FILTER-SUMMARY.md` | 8,757 videos kaise filter hui, har channel ka keep/reject |
 | `sources/source_audit.csv` | 88 channels: original owner ya faceless repost/competitor (evidence ke saath). 64 naye original units: `sources_ranked.csv` (`audit_evidence`) |
 | `sources/videos_all.csv` / `.json` | Har video: URL, title, channel, views, date, length, side, KEEP/MAYBE/REJECT + wajah |
-| `sources/videos_usable.csv` | **⭐ Use karne wali list: 1,703 GoPro combat videos** — har video ke saath `use_as` (full video / compilation clip / cut segments) aur `credit_original` (asli unit + link) |
+| `sources/videos_usable.csv` | **⭐ Use karne wali list: 2,108 GoPro combat videos (incl. 357 Shorts-ready clips)** — har video ke saath `use_as` (full video / compilation clip / cut segments) aur `credit_original` (asli unit + link) |
 | `sources/videos_keep.csv` | 332 KEEP+CLIP sirf original channels se (score ke hisaab se) |
 | `sources/videos_maybe_cut_segments.csv` | 144 MAYBE (original channels): docs/mixed videos jinke POV segments kaatne hain |
 | `sources/videos_keep_from_aggregators.csv` | 1,133 GoPro videos re-upload/competitor channels par — 733 ki asli unit trace ho gayi (`traced_original`, `traced_link`) |

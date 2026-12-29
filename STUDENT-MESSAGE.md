@@ -3,7 +3,7 @@
 Turn real war GoPro / helmet-cam footage into viral faceless YouTube videos — commentary script, edit plan, highlight cold open, thumbnail, title & description — all done by Claude for you.
 
 *What's inside 👀*
-🎬 *1,703 real GoPro combat videos* ready for commentary (each with the original unit's credit link) — new videos added every Monday
+🎬 *2,108 real GoPro combat videos* (357 Shorts-ready) ready for commentary (each with the original unit's credit link) — new videos added every Monday
 🌍 *275 extra videos* from outside YouTube (archive.org / Wikimedia, with license)
 📡 *150+ original army & volunteer channels* (Ukraine brigades, International Legion, foreign volunteers)
 🕵️ *Competitors broken down* — Sinyor Military (7.2M views), Brothers In Arms, UaWarrior, War Vault, San English… what they do and what you should do
