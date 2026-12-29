@@ -1,5 +1,5 @@
 import json,glob,os,re,base64,sys,time,concurrent.futures as cf,urllib.request
-RAW=os.path.expanduser('~/Documents/Remotion/war-studio/sources/raw')
+RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/raw'
 TH=os.environ.get('WORK','work')+'/thumbs'
 OUT=os.environ.get('OUT',os.environ.get('WORK','work')+'/stageA.jsonl')
 KEY=os.environ['VISION_API_KEY']  # export VISION_API_KEY=... in your shell. NEVER commit keys.

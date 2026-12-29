@@ -1,0 +1,108 @@
+{
+ "name": "Quote Card Open (Eye on the Line)",
+ "from": "Eye on the Line 154K \"We're Not Animals! Surrender!\"",
+ "about": "0-3s: soldier ka quote bade red/white card par (\"WE'RE NOT ANIMALS!\") → wahi moment (flag subtitles, starred gaali) → 15-20s highlights → map card 'KHARKIV REGION · BETWEEN TWO POSITIONS · TASK: CLEAR THE TRENCH' → story.",
+ "length_min": [
+  12,
+  18
+ ],
+ "cut_sec": [
+  3,
+  6
+ ],
+ "intro": {
+  "type": "hook_text",
+  "text": "\"WE'RE NOT ANIMALS!\"",
+  "sub": "3rd ASSAULT BRIGADE · TRENCH ASSAULT",
+  "secs": 3
+ },
+ "narration": {
+  "voice": "calm young male, documentary",
+  "tense": "present",
+  "person": "third",
+  "density": "35-45% of runtime",
+  "silent_on": [
+   "contact",
+   "grenade",
+   "wounded",
+   "surrender",
+   "radio calls"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.16
+ },
+ "music": {
+  "type": "low tension drone",
+  "volume": 0.09
+ },
+ "subtitles": {
+  "for": "all speech",
+  "font": "sans",
+  "size": 40,
+  "color": "FFFFFF",
+  "box": "000000",
+  "box_alpha": 0.45,
+  "stroke": 0,
+  "y": 0.9,
+  "case": "upper",
+  "speaker_flag": true
+ },
+ "flags": {
+  "shape": "rect",
+  "size": 54,
+  "tracked": true,
+  "labels": false
+ },
+ "labels": {
+  "style": "parenthetical",
+  "examples": [
+   "(recon drone)",
+   "(grenade)",
+   "(AGS-17)"
+  ]
+ },
+ "marks": [
+  "map_arrows",
+  "red_target_circle"
+ ],
+ "brand_chip": {
+  "pos": "tl",
+  "text": "CHANNEL NAME"
+ },
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 1.05,
+  "tint": "cool",
+  "vignette": 0.3
+ },
+ "censor": "blur KIA faces/bodies",
+ "outro": "humane reflective line + soft subscribe ask",
+ "commentary_ratio": "30%",
+ "highlight_open": {
+  "secs": [
+   15,
+   25
+  ],
+  "clips": [
+   4,
+   6
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "SURRENDER AND YOU'LL LIVE! I SWEAR, F*CK!",
+  "sample_flag": "ua",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "rising tension + bass hits",
+  "narration": "1 hook question over the last 5s: 'So how did it come to this?'",
+  "end": "dark map card: REGION -> 'BETWEEN TWO POSITIONS' -> 'TASK: CLEAR THE TRENCH'",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)",
+  "pre_card": "3s quote card: soldier ka sabse tez quote, red + white Anton"
+ },
+ "length_presets": {
+  "10": "Sirf ek operation: cold open 25s + setup 30s + main action. Breakdown/aftermath chhota.",
+  "15": "10 wala + map/plan intro (60-90s) + 2-3 freeze-breakdown pauses (WHY) + aftermath 2 min.",
+  "20": "15 wala + doosra operation/same unit ka next day (W03 style) ya lamba aftermath (evac, prisoners, resupply) + end recap of best moments."
+ }
+}

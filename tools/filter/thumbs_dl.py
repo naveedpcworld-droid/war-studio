@@ -1,12 +1,13 @@
 # download hqdefault thumbnails for unchecked entries (>=60s) of given raw file prefixes
 import json,glob,os,sys,urllib.request,concurrent.futures as cf
-W=os.environ.get('WORK','work')+'/'; TH=W+'thumbs/'
-RAW=os.path.expanduser('~/Documents/Remotion/war-studio/sources/raw/')
+W=os.environ.get('WORK','work')+'/'; TH=W+'thumbs/'; os.makedirs(TH,exist_ok=True)
+MIN=int(os.environ.get('MINDUR','60'))
+RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/raw/'
 ids=[]
 for pt in sys.argv[1].split(','):
     for f in glob.glob(RAW+pt+'*.json'):
         for e in json.load(open(f)).get('entries') or []:
-            if (e.get('duration') or 0)>=60 and not os.path.exists(TH+e['id']+'.jpg'): ids.append(e['id'])
+            if (e.get('duration') or 0)>=MIN and not os.path.exists(TH+e['id']+'.jpg'): ids.append(e['id'])
 print('todo',len(ids),flush=True)
 def dl(i):
     try:

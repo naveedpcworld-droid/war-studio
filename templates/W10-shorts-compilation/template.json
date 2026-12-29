@@ -1,0 +1,81 @@
+{
+ "name": "Vertical Shorts Compilation 9:16",
+ "from": "Shorts feed ke 'Top 3 / Top 5' war shorts, Sinyor + War Vault Shorts",
+ "about": "3-5 moments ek vertical video mein (60-170 sec, YouTube Shorts 3 min tak). Har moment ke upar bada number badge (#3 → #1), center-crop POV, 3-word captions. Long compilation (W09) ke best 3-5 moments yahan dobara.",
+ "length_min": [
+  1.0,
+  2.8
+ ],
+ "cut_sec": [
+  1,
+  3
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "intro": {
+  "type": "hook_text",
+  "text": "3 SECONDS FROM DEATH",
+  "secs": 1.2
+ },
+ "narration": {
+  "voice": "fast AI",
+  "density": "35-45%"
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.2
+ },
+ "music": {
+  "type": "tension",
+  "volume": 0.1
+ },
+ "subtitles": {
+  "for": "all",
+  "font": "bold",
+  "size": 72,
+  "color": "FFFFFF",
+  "hl": "FFD400",
+  "box": null,
+  "stroke": 6,
+  "y": 0.7,
+  "case": "upper",
+  "words": 3
+ },
+ "flags": {
+  "shape": "circle",
+  "size": 90
+ },
+ "marks": [
+  "number_card"
+ ],
+ "number_card": {
+  "font": "anton",
+  "size": 260,
+  "color": "FFD400",
+  "accent": "000000",
+  "secs": 0.8
+ },
+ "brand_chip": null,
+ "grade": {
+  "saturation": 1.15
+ },
+ "outro": "loop: last frame = first frame (rewatch)",
+ "highlight_open": {
+  "secs": [
+   1,
+   2
+  ],
+  "clips": [
+   1,
+   1
+  ],
+  "pick": "#1 moment ka 1 sec pehle (tease), phir #5 se shuru",
+  "sample_sub": "HOLY SH*T!",
+  "sample_flag": "ua",
+  "end": "#5 number badge",
+  "subs": "3-word UPPERCASE, stars"
+ },
+ "commentary_ratio": "35-45%"
+}

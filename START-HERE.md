@@ -1,12 +1,27 @@
-# 🎖️ START HERE — War Studio
+# 🎖️ START HERE: War Studio
 
-Asli helmet-cam / GoPro war footage par English commentary videos (faceless).
+Asli helmet-cam / GoPro war footage par English commentary videos (faceless). Long videos, Shorts, compilations, aur dusri zabaan mein dub bhi.
 
-1. **Footage chuno:** `sources/SOURCES-RANKED.md` (Tier 1 se shuru) → `sources/videos_usable.csv` (1,589 GoPro videos; `use_as` + `credit_original` column). KEEP = poori video, CLIP = compilation/Shorts, MAYBE = segments. Tier 4 (faceless repost) se footage kabhi nahi — asli unit se lo.
-2. **Format chuno:** `templates/TEMPLATES.md` → default **W01 Silent Raid** (12-18 min). Hafte mein ek **W02 Minutes of Hell** (25-40 min).
-3. **Script likho:** `analysis/COMMENTARY-DNA.md` ka 7-beat formula. Facts sirf source video ke description/subtitles se.
-4. **Edit:** React Video Editor Pro (`react-video-editor-pro/`, localhost:3000) mein, template ki specs ke saath (intro card, subtitles, flags, zoom, grade).
-5. **Thumbnail:** ChatGPT `@thumbnail-gpt` tool se — competitor ka top thumbnail + source frame `--ref`, prompt mein 16:9 (`thumbnails/THUMBNAIL-STYLES.md`, T1 default). Khud check karo, ghalat ho to `--change`.
-6. **Title:** `analysis/COMPETITORS.md` §5 formula + `@source` credit. Description mein source unit ka link.
+0. **Competitors dekho:** `analysis/COMPETITORS-FOR-STUDENTS.md`. Har channel ka link aur top video wahan hai, saath mein "ye kya karte hain → tum kya karo". Pehle hafte ka homework bhi wahin hai.
+1. **Format chuno:** `FORMATS.md`. 4 format hain:
+   - Long 15-25 min
+   - Shorts 9:16
+   - Shorts compilation
+   - Best-moments compilation ("5 Times Russian Soldiers Almost Died…")
 
-Claude Code mein bas likho: **"war video banao"**. `CLAUDE.md` mein poora tareeqa hai.
+   Har format ki length aur commentary ratio wahin likhi hai.
+2. **Footage chuno:** `sources/videos_usable.csv` (GoPro combat videos, har ek ke saath `use_as` + `credit_original`).
+   - KEEP = poori video (long)
+   - CLIP = Shorts / compilation
+   - MAYBE = segments kaat kar
+   - Compilation ke liye `sources/compilation_picks.csv` mein theme filter karo (close_call, grenade, surrender…).
+   - Tier 4 (faceless repost) se footage kabhi nahi uthani. Hamesha asli unit se lo.
+3. **Template chuno:** `templates/TEMPLATES.md`, 20 editing templates hain (sab mein highlight cold open, 10/15/20 min presets). Default **W01**. Compilations ke liye **W09**, Shorts ke liye **W07**, vertical compilation ke liye **W10**.
+4. **Script likho:** `analysis/COMMENTARY-DNA.md` ka 7-beat formula. Facts sirf source video ke description/subtitles se lo.
+5. **Edit karo:** React Video Editor Pro mein (`react-video-editor-pro/`, localhost:3000), template ki specs ke saath.
+6. **Thumbnail banao:** ChatGPT `@thumbnail-gpt` se. 10 styles hain (`thumbnails/THUMBNAIL-STYLES.md`) aur asli examples `thumbnails/examples/` mein. Har thumbnail par ek starred slang quote lagao ("F*CK! CONTACT!").
+7. **Dub karo (optional):** dusri zabaan mein proper dub + usi zabaan mein captions: `tools/dub/README.md`.
+8. **Title likho:** `FORMATS.md` ke title formulas + `@source` credit. Description mein source unit ka link do.
+
+Har hafte nayi videos aur naye channels khud repo mein aate hain (`tools/weekly/`, log: `sources/WEEKLY-LOG.md`).
+Claude Code mein bas likho: **"war video banao"**. Poora tareeqa `CLAUDE.md` mein hai.

@@ -1,7 +1,7 @@
 # build fv2_ids.txt: GoPro candidates from stageA_x (originals first, then reposts), not yet scraped
 import json,os,glob
 W=os.environ.get('WORK','work')+'/'
-RAW=os.path.expanduser('~/Documents/Remotion/war-studio/sources/raw/')
+RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/raw/'
 ORIG_PREF=('add_','new_IDF','new_SSOUkraine','new_MarkusUA','new_RubizhBde','add2_')
 views={}; chan={}
 for f in glob.glob(RAW+'*.json'):

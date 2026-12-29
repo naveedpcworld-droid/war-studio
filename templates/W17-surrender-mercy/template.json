@@ -1,0 +1,103 @@
+{
+ "name": "Surrender / Mercy",
+ "from": "War Vault 2.7M + 2.1M, San English 1.3M ('…Begged…')",
+ "about": "Cold open: plea quote (\"JUST A HUMAN REQUEST… TO PRAY\") + call for surrender gaaliyon ke saath → story → insaniyat wala ending (prisoners ko paani, evac). Enemy face blur lazmi.",
+ "length_min": [
+  15,
+  20
+ ],
+ "cut_sec": [
+  3,
+  6
+ ],
+ "intro": {
+  "type": "hook_text",
+  "text": "\"5 MINUTES TO PRAY\"",
+  "secs": 3
+ },
+ "narration": {
+  "voice": "calm young male, documentary",
+  "tense": "present",
+  "person": "third",
+  "density": "35-45% of runtime",
+  "silent_on": [
+   "contact",
+   "grenade",
+   "wounded",
+   "surrender",
+   "radio calls"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.16
+ },
+ "music": {
+  "type": "low tension drone",
+  "volume": 0.09
+ },
+ "subtitles": {
+  "for": "original soldier speech only",
+  "font": "sans",
+  "size": 44,
+  "color": "FFFFFF",
+  "box": "1E3A8A",
+  "box_alpha": 0.55,
+  "y": 0.88,
+  "case": "sentence"
+ },
+ "flags": {
+  "shape": "rect",
+  "size": 54,
+  "tracked": true,
+  "labels": false
+ },
+ "labels": {
+  "style": "parenthetical",
+  "examples": [
+   "(recon drone)",
+   "(grenade)",
+   "(AGS-17)"
+  ]
+ },
+ "marks": [
+  "circle_zoom"
+ ],
+ "brand_chip": {
+  "pos": "tl",
+  "text": "CHANNEL NAME"
+ },
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 1.05,
+  "tint": "cool",
+  "vignette": 0.3
+ },
+ "censor": "enemy faces always blurred; no humiliation",
+ "outro": "humane reflective line + soft subscribe ask",
+ "commentary_ratio": "35%",
+ "highlight_open": {
+  "secs": [
+   25,
+   40
+  ],
+  "clips": [
+   6,
+   8
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "HANDS UP, B*TCH! DON'T F*CKING MOVE!",
+  "sample_flag": "ua",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "rising tension + bass hits",
+  "narration": "1 hook question over the last 5s: 'So how did it come to this?'",
+  "end": "glitch -> logo -> map",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)"
+ },
+ "length_presets": {
+  "10": "Sirf ek operation: cold open 25s + setup 30s + main action. Breakdown/aftermath chhota.",
+  "15": "10 wala + map/plan intro (60-90s) + 2-3 freeze-breakdown pauses (WHY) + aftermath 2 min.",
+  "20": "15 wala + doosra operation/same unit ka next day (W03 style) ya lamba aftermath (evac, prisoners, resupply) + end recap of best moments."
+ }
+}

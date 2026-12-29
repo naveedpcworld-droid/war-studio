@@ -1,7 +1,7 @@
 import json,glob,os,csv,datetime,collections,statistics as st
 W=os.environ.get('WORK','work')+'/'
-RAW=os.path.expanduser('~/Documents/Remotion/war-studio/sources/raw/')
-OUT=os.path.expanduser('~/Documents/Remotion/war-studio/sources/')
+RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/raw/'
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/'
 def jl(p): return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 A={o['id']:o for o in jl(W+'stageA.jsonl')+jl(W+'stageA_new.jsonl')+jl(W+'stageA_x.jsonl')}
 B={o['id']:o for o in jl(W+'stageB.jsonl')}

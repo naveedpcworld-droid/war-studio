@@ -23,3 +23,6 @@ __pycache__/
 *.pyc
 .DS_Store
 ._*
+
+# ChatGPT test outputs (final examples thumbnails/examples/ mein jpg)
+thumbnails/gpt-test/*.png

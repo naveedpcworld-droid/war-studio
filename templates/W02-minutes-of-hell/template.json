@@ -55,5 +55,30 @@
   "contrast": 1.1
  },
  "censor": "blur KIA",
- "outro": "result summary + respect line"
+ "outro": "result summary + respect line",
+ "highlight_open": {
+  "secs": [
+   30,
+   45
+  ],
+  "clips": [
+   8,
+   10
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "MEDIC! F*CK, I'M HIT!",
+  "sample_flag": "ua",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "rising tension + bass hits",
+  "narration": "1 hook question over the last 5s: 'So how did it come to this?'",
+  "end": "flash -> title card 'XX MINUTES OF HELL' -> cold action",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)"
+ },
+ "length_presets": {
+  "10": "Not recommended (format lamba hai)",
+  "15": "Short cut: sirf assault + withdraw",
+  "20": "Default 25-40: poori mission, narration 20-25%"
+ },
+ "commentary_ratio": "20-25%"
 }

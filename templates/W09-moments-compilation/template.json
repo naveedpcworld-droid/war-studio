@@ -1,0 +1,111 @@
+{
+ "name": "Best Moments Compilation (long)",
+ "from": "Sinyor top-N compilations, War Vault 'Kraken GoPro' mixes, Combat Veteran News 'GoPro Footage From Ukraine…' (1.4M)",
+ "about": "Ek theme ke 8-15 best moments (close calls, grenades, surrenders, foreigners…) ek long video mein. Har moment: chapter card + 1-2 line setup + action (narrator chup) + 1 line WHY. sources/compilation_picks.csv se theme filter karo.",
+ "length_min": [
+  15,
+  25
+ ],
+ "cut_sec": [
+  2,
+  5
+ ],
+ "intro": {
+  "type": "fast_montage",
+  "text": "5 Times Russian Soldiers Almost Died on GoPro",
+  "secs": 10
+ },
+ "narration": {
+  "voice": "calm documentary AI",
+  "tense": "present",
+  "person": "third",
+  "density": "35-40%",
+  "silent_on": [
+   "contact",
+   "grenade",
+   "hit",
+   "surrender"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.18
+ },
+ "music": {
+  "type": "low tension drone",
+  "volume": 0.08
+ },
+ "subtitles": {
+  "for": "original soldier speech",
+  "font": "sans",
+  "size": 44,
+  "color": "FFFFFF",
+  "box": "000000",
+  "box_alpha": 0.5,
+  "stroke": 0,
+  "y": 0.88,
+  "case": "sentence"
+ },
+ "flags": {
+  "shape": "circle",
+  "size": 58,
+  "tracked": true,
+  "labels": false
+ },
+ "marks": [
+  "chapter_card",
+  "circle_zoom",
+  "red_target_circle",
+  "number_card"
+ ],
+ "chapter_card": {
+  "text": "MOMENT 3 — 93rd BRIGADE, BAKHMUT",
+  "secs": 1.8,
+  "font": "anton",
+  "accent": "E10600"
+ },
+ "number_card": {
+  "font": "anton",
+  "size": 180,
+  "color": "FFFFFF",
+  "accent": "E10600",
+  "secs": 1.2
+ },
+ "brand_chip": {
+  "pos": "tl",
+  "text": "CHANNEL NAME"
+ },
+ "grade": {
+  "saturation": 1.08,
+  "contrast": 1.08,
+  "vignette": 0.25
+ },
+ "censor": "blur KIA faces/bodies",
+ "outro": "Best moment recap (5s) + 'which one was the closest call?' comment question + next compilation end screen",
+ "credit": "Har moment ki unit description mein: 'Moment 1: <unit> — <link>' (credit_original column)",
+ "highlight_open": {
+  "secs": [
+   25,
+   35
+  ],
+  "clips": [
+   8,
+   10
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "THAT WAS F*CKING CLOSE!",
+  "sample_flag": "ru",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "rising tension + bass hits",
+  "narration": "1 hook question over the last 5s: 'So how did it come to this?'",
+  "end": "glitch -> logo -> 'MOMENT 1' card",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)"
+ },
+ "length_presets": {
+  "10": "5 moments",
+  "15": "7-8 moments",
+  "20": "10-12 moments + best-of recap"
+ },
+ "commentary_ratio": "35-45%"
+}

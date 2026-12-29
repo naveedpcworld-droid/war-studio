@@ -8,7 +8,9 @@ Format Brothers In Arms Global / Sinyor Military / San English jaisa hai, footag
 ## Andar kya hai
 | Folder | Kya |
 |---|---|
-| `START-HERE.md` | Video banane ke 6 steps |
+| `START-HERE.md` | Video banane ke steps |
+| `FORMATS.md` | **Long 15-25 min, Shorts 9:16, Shorts compilation, best-moments compilation** + title formulas + commentary ratio + weekly plan |
+| `analysis/COMPETITORS-FOR-STUDENTS.md` | Competitors ke **links** + top video + "ye kya karte hain → tum kya karo" + homework |
 | `CLAUDE.md` | Claude ke liye rules + "war video banao" flow |
 | `sources/SOURCES-RANKED.md` | **Ranked source channels** (Tier 1-4 + bahar wale, wajah ke saath) · `sources_ranked.csv` |
 | `sources/FILTER-SUMMARY.md` | 8,757 videos kaise filter hui, har channel ka keep/reject |
@@ -23,8 +25,11 @@ Format Brothers In Arms Global / Sinyor Military / San English jaisa hai, footag
 | `analysis/COMMENTARY-DNA.md` | Script ka 7-beat formula + do/don't |
 | `analysis/competitor_videos.csv` | 22 competitor channels ki saari videos (views, date, length) |
 | `analysis/sheets/` | Competitors ke top thumbnails ki contact sheets |
-| `templates/` | **8 editing templates** (W01-W08) `template.json` + `preview.jpg` · `TEMPLATES.md` |
-| `thumbnails/` | **6 thumbnail styles** (T1-T6) `styles.json` + previews · `THUMBNAIL-STYLES.md` |
+| `templates/` | **20 editing templates** (W01-W20) — har ek mein 20-45s highlight cold open (gaali + intense moments) + 10/15/20 min presets; W09 = best-moments compilation, W10/W20 = Shorts `template.json` + `preview.jpg` · `TEMPLATES.md` |
+| `thumbnails/` | **10 thumbnail styles** (T1-T10) + slang/gaali list · ChatGPT ke asli examples `thumbnails/examples/` · `THUMBNAIL-STYLES.md` |
+| `sources/compilation_picks.csv` | Usable videos theme ke saath (close_call, grenade, surrender, trench, foreigners…), compilations ke liye (`tools/compile/themes.py`) |
+| `tools/dub/` | **Dub + captions** kisi bhi language mein (free edge-tts ya ElevenLabs; ElevenLabs full dub) |
+| `tools/weekly/` | **Weekly refresh:** nayi videos + naye channels (ego lite search), judge, update, push. Log: `sources/WEEKLY-LOG.md`, naye channels: `sources/new_channels_weekly.md` |
 | `tools/thumbnail.py` | Rough thumbnail mock (Pillow). **Final thumbnail ChatGPT `@thumbnail-gpt` se** |
 | `tools/template_preview.py` | Template ka still preview |
 | `tools/flags.py` | 22 flags (rect / circle / pin), koi image file nahi chahiye |

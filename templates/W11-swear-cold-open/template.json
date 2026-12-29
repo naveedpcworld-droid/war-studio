@@ -1,0 +1,107 @@
+{
+ "name": "Swear Cold Open Raid (War Vault)",
+ "from": "War Vault 2.7M 'Trapped Russians Asked … 5 Minutes to Pray'",
+ "about": "2s disclaimer card → 35-45s highlight montage (gaaliyan stars ke saath, flag-prefixed subtitles, face blur) → glitch → logo coin sting → 3D map (town outline, RU/UA pins) → story. Surrender/close-quarters ke liye best.",
+ "length_min": [
+  15,
+  20
+ ],
+ "cut_sec": [
+  3,
+  6
+ ],
+ "intro": {
+  "type": "chapter_card",
+  "text": "DISCLAIMER",
+  "sub": "Documentary commentary · Footage: <unit>",
+  "secs": 2
+ },
+ "narration": {
+  "voice": "calm young male, documentary",
+  "tense": "present",
+  "person": "third",
+  "density": "35-45% of runtime",
+  "silent_on": [
+   "contact",
+   "grenade",
+   "wounded",
+   "surrender",
+   "radio calls"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.16
+ },
+ "music": {
+  "type": "dark tension",
+  "volume": 0.08
+ },
+ "subtitles": {
+  "for": "all speech",
+  "font": "sans",
+  "size": 44,
+  "color": "FFFFFF",
+  "box": null,
+  "stroke": 3,
+  "y": 0.88,
+  "case": "sentence",
+  "speaker_flag": true
+ },
+ "flags": {
+  "shape": "circle",
+  "size": 56,
+  "tracked": true,
+  "labels": false
+ },
+ "labels": {
+  "style": "parenthetical",
+  "examples": [
+   "(recon drone)",
+   "(grenade)",
+   "(AGS-17)"
+  ]
+ },
+ "marks": [
+  "circle_zoom",
+  "map_arrows"
+ ],
+ "brand_chip": {
+  "pos": "tl",
+  "text": "CHANNEL NAME"
+ },
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 1.05,
+  "tint": "cool",
+  "vignette": 0.3
+ },
+ "censor": "face blur on enemy + KIA",
+ "outro": "humane reflective line + soft subscribe ask",
+ "commentary_ratio": "30-35%",
+ "highlight_open": {
+  "secs": [
+   35,
+   45
+  ],
+  "clips": [
+   8,
+   10
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "I'VE F*CKING SHOWN YOU THE WAY OUT!",
+  "sample_flag": "ru",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "rising tension + bass hits",
+  "narration": "1 hook question over the last 5s: 'So how did it come to this?'",
+  "end": "glitch -> logo coin sting 3s -> 3D map with town outline + pins",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)",
+  "pre_card": "2s black DISCLAIMER: 'Documentary commentary on combat footage published by <unit>. Footage: <unit>'"
+ },
+ "length_presets": {
+  "10": "Sirf ek operation: cold open 25s + setup 30s + main action. Breakdown/aftermath chhota.",
+  "15": "10 wala + map/plan intro (60-90s) + 2-3 freeze-breakdown pauses (WHY) + aftermath 2 min.",
+  "20": "15 wala + doosra operation/same unit ka next day (W03 style) ya lamba aftermath (evac, prisoners, resupply) + end recap of best moments."
+ }
+}

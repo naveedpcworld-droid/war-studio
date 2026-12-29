@@ -80,11 +80,23 @@ def video_panel(fr, t):
     d.text((24, H-60), 'IN-VIDEO', font=font('oswald', 36), fill='#DDDDDD', stroke_width=2, stroke_fill='black')
     return im.convert('RGB')
 
+def highlight_panel(fr, t):
+    h = t['highlight_open']; im = graded(fr, {'saturation': 1.2, 'contrast': 1.15}).convert('RGBA'); d = ImageDraw.Draw(im, 'RGBA')
+    tag = f"HIGHLIGHTS 0:00-0:{h.get('secs', [20, 40])[-1]:02d}"; f = font('anton', 46); bb = d.textbbox((0, 0), tag, font=f)
+    d.rectangle([24, 24, 48+bb[2], 40+bb[3]], fill=(225, 6, 0, 235)); d.text((36, 26), tag, font=f, fill='white')
+    txt = h.get('sample_sub', "I'VE F*CKING TOLD YOU, GET DOWN!"); fs = font('anton', 44); bb = d.textbbox((0, 0), txt, font=fs)
+    fb = flag_badge(h.get('sample_flag', 'ru'), 56, 'rect'); tw = bb[2] + fb.width + 16; x = (W - tw)//2; y = int(0.66*H)
+    d.rectangle([x-16, y-10, x+tw+16, y+bb[3]+14], fill=(0, 0, 0, 150)); im.alpha_composite(fb, (x, y+4)); d.text((x+fb.width+16, y), txt, font=fs, fill='white', stroke_width=3, stroke_fill='black')
+    end = h.get('end', 'glitch -> logo sting'); d.text((24, H-120), 'then: ' + end[:60], font=font('oswald', 34), fill='#FFD400', stroke_width=2, stroke_fill='black')
+    d.text((24, H-60), 'COLD OPEN', font=font('oswald', 36), fill='#DDDDDD', stroke_width=2, stroke_fill='black'); return im.convert('RGB')
+
 def render(frame, tid):
     t = json.load(open(os.path.join(ROOT, 'templates', tid, 'template.json'))); fr = load_frame(frame)
     if t.get('size') == [1080, 1920]:  # shorts: center crop to 9:16, show on 1280x720 canvas pillarboxed
         crop = fr.crop((W//2 - 203, 0, W//2 + 203, H)); fr2 = Image.new('RGB', (W, H), 'black'); fr2.paste(crop, (W//2-203, 0)); fr = fr2
-    out = Image.new('RGB', (W*2 + 20, H + 110), '#151515'); out.paste(intro_panel(t), (0, 110)); out.paste(video_panel(fr, t), (W+20, 110))
+    panels = ([highlight_panel(fr, t)] if t.get('highlight_open') else []) + [intro_panel(t), video_panel(fr, t)]
+    out = Image.new('RGB', (W*len(panels) + 20*(len(panels)-1), H + 110), '#151515')
+    for k, pn in enumerate(panels): out.paste(pn, (k*(W+20), 110))
     d = ImageDraw.Draw(out); d.text((24, 18), f"{tid}  ·  {t['name']}", font=font('anton', 54), fill='white')
     d.text((W+40, 30), 'style from: ' + t['from'][:70], font=font('oswald', 34), fill='#BBBBBB')
     p = os.path.join(ROOT, 'templates', tid, 'preview.jpg'); out.save(p, quality=85); print('SAVED', p)

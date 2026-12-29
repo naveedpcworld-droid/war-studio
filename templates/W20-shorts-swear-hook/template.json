@@ -1,0 +1,93 @@
+{
+ "name": "Shorts Swear Hook 9:16",
+ "from": "Shorts feed (War Vault / Sinyor / UaWarrior shorts)",
+ "about": "0-1s: sabse bada moment + huge starred gaali caption ('F*CK! GRENADE!') → 25-45s mein wahi moment ka build-up → loop (last frame = first). Ek circle flag, 3-word captions.",
+ "length_min": [
+  0.4,
+  0.9
+ ],
+ "cut_sec": [
+  3,
+  6
+ ],
+ "intro": {
+  "type": "hook_text",
+  "text": "F*CK! GRENADE!",
+  "secs": 1
+ },
+ "narration": {
+  "voice": "calm young male, documentary",
+  "tense": "present",
+  "person": "third",
+  "density": "35-45% of runtime",
+  "silent_on": [
+   "contact",
+   "grenade",
+   "wounded",
+   "surrender",
+   "radio calls"
+  ]
+ },
+ "original_audio": {
+  "keep": true,
+  "duck_under_vo": 0.16
+ },
+ "music": {
+  "type": "low tension drone",
+  "volume": 0.09
+ },
+ "subtitles": {
+  "for": "all",
+  "font": "bold",
+  "size": 72,
+  "color": "FFFFFF",
+  "hl": "FFD400",
+  "box": null,
+  "stroke": 6,
+  "y": 0.7,
+  "case": "upper",
+  "words": 3
+ },
+ "flags": {
+  "shape": "circle",
+  "size": 90
+ },
+ "labels": {
+  "style": "parenthetical",
+  "examples": [
+   "(recon drone)",
+   "(grenade)",
+   "(AGS-17)"
+  ]
+ },
+ "marks": [],
+ "brand_chip": null,
+ "grade": {
+  "saturation": 0.85,
+  "contrast": 1.05,
+  "tint": "cool",
+  "vignette": 0.3
+ },
+ "censor": "blur KIA faces/bodies",
+ "outro": "humane reflective line + soft subscribe ask",
+ "commentary_ratio": "35-45%",
+ "size": [
+  1080,
+  1920
+ ],
+ "highlight_open": {
+  "secs": [
+   1,
+   1
+  ],
+  "clips": [
+   1,
+   1
+  ],
+  "pick": "Climax ka 1 sec",
+  "sample_sub": "F*CK! GRENADE!",
+  "sample_flag": "ua",
+  "end": "hard cut -> build-up -> loop",
+  "subs": "3-word UPPERCASE yellow highlight, stars"
+ }
+}

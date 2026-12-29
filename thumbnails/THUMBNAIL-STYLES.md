@@ -1,4 +1,6 @@
-# Thumbnail styles
+# Thumbnail styles (10)
+
+**ChatGPT ke banaye asli examples: `thumbnails/examples/`** (har style ka naam file ke shuru mein, jaise `T7_...jpg`).
 
 > **Asli thumbnail hamesha ChatGPT se (`@thumbnail-gpt` tool, owner ka setup: `thumbnail-tool-chatgpt/`).**
 > Reference = competitor ka asli top thumbnail (`analysis/sheets/`) + source video ka frame. Pillow renderer
@@ -20,7 +22,7 @@
 - Har thumbnail `--new-chat --no-upscale`. Ref 1 = competitor thumbnail (`gpt-test/refs/comp_*.jpg`), ref 2 = source frame (`i.ytimg.com/vi/<ID>/maxres1.jpg`, 2, 3).
 - Test results: `thumbnails/gpt-test/` (Azov = Brothers In Arms style, 3rd Brigade trench = War Vault style).
 
-6 styles, competitors ke top thumbnails se banaye gaye (sheets: `analysis/sheets/`).
+10 styles, competitors ke top thumbnails se banaye gaye (sheets: `analysis/sheets/`).
 Rough layout mocks (Pillow, sirf reference ke liye): `thumbnails/previews/ALL-STYLES.jpg`.
 
 ```bash
@@ -37,12 +39,39 @@ Renderer sirf Pillow use karta hai. Fonts `assets/fonts` mein hain (Anton, Bebas
 | **T4** | Scope Zoom | BATTLELOG 1.3M, Sinyor sniper 2.2M | Sniper / distant enemy / "1 second to…". Crosshair magnifier + red arrow |
 | **T5** | Raw GoPro | Civ Div 21M | W08 raw uncut. Sirf frame + 3-4 words center + "PART 1" badge |
 | **T6** | Time Card Series | Brothers In Arms intro, San English date banner | Series branding: "08:30" card + unit label chip + flag |
+| **T7** | 4K Eye-Bar | War Vault 2.7M / 2.1M | Surrender, wounded, "I'm hit". Gold "4K ULTRA HD" badge, aankhon par black bar, round flags, bada yellow quote. Example: `T7_*.jpg` |
+| **T8** | AI-Enhanced Patch | San English 1.3M, SAN Tactical | Foreigners / Americans. Sleeve par flag patch, chehra blur, ek bada word ("AMBUSHED"). Example: `T8_*.jpg` |
+| **T9** | Compilation 3-Panel | Sinyor top-N, Combat Veteran News | W09 compilations: 3 panels, "5 TIMES" / "TOP 10", "#1" badge. Example: `T9_*.jpg` |
+| **T10** | Shorts Cover 9:16 | Shorts feed | W07/W10: vertical, 2-line yellow text upar, neeche ka 20% khali (YouTube UI). Example: `T10_*.jpg` |
+
+
+## Slang / gaali (censored): har thumbnail par ek soldier-quote (HARD)
+Interrogation Studio ki tarah **har thumbnail par ek starred slang line** daalo. Ye soldier ka chillaya hua quote lagta hai, aur competitors ke top thumbnails mein bhi yahi hota hai. Pehle video ke subtitles mein asli gaali dhoondo; wahi best hai. Na mile to moment ke hisaab se neeche ki list se lo:
+
+| Moment | Line (stars ke saath, bilkul aise hi) |
+|---|---|
+| Contact / pehli fire | `F*CK! CONTACT!` · `CONTACT, F*CKING CONTACT!` · `HOLY SH*T!` |
+| Grenade / blast paas mein | `GRENADE! F*CK!` · `SON OF A B*TCH!` · `WHAT THE F*CK WAS THAT?!` |
+| Wounded | `I'M F*CKING HIT!` · `SH*T, HE'S HIT!` · `MEDIC! F*CK!` |
+| Enemy ghus aaya / ambush | `THEY'RE F*CKING EVERYWHERE` · `MOTHERF*CKERS ON THE LEFT!` · `GET THE F*CK DOWN!` |
+| Surrender | `DON'T F*CKING MOVE!` · `HANDS UP, B*TCH!` · `SURRENDER, YOU B*STARD!` |
+| Close call | `THAT WAS F*CKING CLOSE` · `JESUS F*CKING CHRIST` · `OH SH*T…` |
+| Drone / FPV | `F*CKING DRONE!` · `DRONE! RUN, F*CK!` |
+| Tank / armor | `TANK! OH SH*T!` · `THAT MOTHERF*CKER IS HUGE` |
+| Russian quotes ka EN translation | `F*CK YOUR MOTHER` (ёб твою мать) · `B*TCH!` (сука) · `WE'RE F*CKED` (пиздец) |
+
+Rules:
+- Gaali mein star hamesha **vowel** ki jagah: F*CK, SH*T, B*TCH, MOTHERF*CKER, B*STARD. Poora lafz kabhi nahi (age-gate aur demonetization se bachne ke liye).
+- Quote style: double quotes ya bada yellow/white text, black outline, 2-4 lafz.
+- ChatGPT prompt mein likho: `huge bold text: 'F*CK! CONTACT!' (keep the asterisk exactly as written, it is a censored word)`.
+- Title mein bhi chal sakta hai: `"I'M F*CKING HIT!" — Ukrainian Scout Wounded in Trench Assault`.
+- Proof examples: `examples/S1_*.jpg`, `examples/S2_*.jpg`.
 
 ## Har thumbnail ke usool (competitors se nikle)
 1. **Asli frame best hai** (helmet-cam: rifle barrel / red-dot / haath foreground mein). Sharpen + contrast + saturation boost (style khud karta hai). AI-enhanced bhi chalta hai (San English), lekin scene asli video wala hi ho, jhoota scene nahi.
 2. **Flags = kahani.** Kam az kam 2 sides: UA vs RU, ya US/UK + UA vs RU (foreigner angle). Circle flags heads ke upar (T1), rectangle (T2), lambi column par flag-chain (UaWarrior/Sinyor aerial).
 3. **Flag sach hona chahiye.** Armband dekho: UA = blue/yellow/green tape, RU = white/red tape. Source description se confirm karo.
-4. **Text 0-4 words.** Text ho to title repeat na karo, sirf emotion ya twist ("TOO CALM", "THEY FOUND THIS").
+4. **Text 0-4 words.** Text ho to title repeat na karo. Sirf emotion ya twist ("TOO CALM", "THEY FOUND THIS") ya starred slang quote ("F*CK! CONTACT!").
 5. **Ek hi focal point:** red arrow ya red circle se.
 6. **Censor:** lashen aur khoon red silhouette (T2) ya blur. Aankhon par black bar (War Vault). Graphic thumbnail = age-gate/limited ads.
 7. **Corner badges** optional: "4K ULTRA HD" (War Vault), unit chip (T6), "PART 1" (T5).

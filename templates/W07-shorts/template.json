@@ -51,5 +51,21 @@
  "brand_chip": null,
  "grade": {
   "saturation": 1.15
- }
+ },
+ "highlight_open": {
+  "secs": [
+   1,
+   2
+  ],
+  "clips": [
+   1,
+   1
+  ],
+  "pick": "Climax ka 1 sec (gaali + blast) pehle, phir rewind 'here's what happened'",
+  "sample_sub": "F*CK! GRENADE!",
+  "sample_flag": "ua",
+  "end": "hard cut -> story",
+  "subs": "3-word UPPERCASE, gaali stars ke saath"
+ },
+ "commentary_ratio": "40-50%"
 }

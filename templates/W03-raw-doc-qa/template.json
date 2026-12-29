@@ -63,5 +63,30 @@
   "contrast": 1.05
  },
  "censor": "red silhouette sirf thumbnail par",
- "outro": "cliffhanger -> doosra operation"
+ "outro": "cliffhanger -> doosra operation",
+ "highlight_open": {
+  "secs": [
+   15,
+   25
+  ],
+  "clips": [
+   4,
+   6
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "SH*T! THEY'RE IN THE TREELINE!",
+  "sample_flag": "ua",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "none (San English style) — sirf original audio + impacts",
+  "narration": "none — date banner se narration shuru",
+  "end": "cut -> DATE + TIME banner 'May 5th, 2023 · 10:15 AM' (music nahi)",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)"
+ },
+ "length_presets": {
+  "10": "Sirf ek operation: cold open 25s + setup 30s + main action. Breakdown/aftermath chhota.",
+  "15": "10 wala + map/plan intro (60-90s) + 2-3 freeze-breakdown pauses (WHY) + aftermath 2 min.",
+  "20": "15 wala + doosra operation/same unit ka next day (W03 style) ya lamba aftermath (evac, prisoners, resupply) + end recap of best moments."
+ },
+ "commentary_ratio": "~30%"
 }

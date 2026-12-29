@@ -2,7 +2,7 @@
 # usage: trace.py out.jsonl   (reads videos_all.json + fv_detail descriptions)
 import json,os,re,sys,glob,time,concurrent.futures as cf,urllib.request
 W=os.environ.get('WORK','work')+'/'
-SRC=os.path.expanduser('~/Documents/Remotion/war-studio/sources/videos_all.json')
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/videos_all.json'
 OUT=sys.argv[1]
 KEY=os.environ['VISION_API_KEY']  # NEVER commit keys
 URL=os.environ.get('VISION_URL','https://api.openlux.ai/v1/chat/completions')

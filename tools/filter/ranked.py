@@ -1,6 +1,6 @@
 import json,csv,os,collections
 W=os.environ.get('WORK','work')+'/'
-OUT=os.path.expanduser('~/Documents/Remotion/war-studio/sources/')
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/'
 S={s['key']:s for s in json.load(open(W+'channel_stats.json'))}
 R=json.load(open(OUT+'videos_all.json'))
 subs={}

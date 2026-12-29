@@ -61,5 +61,30 @@
   "contrast": 1.1
  },
  "censor": "blur",
- "outro": "#1 + subscribe"
+ "outro": "#1 + subscribe",
+ "highlight_open": {
+  "secs": [
+   20,
+   30
+  ],
+  "clips": [
+   8,
+   10
+  ],
+  "pick": "Isi video ke sabse intense 2-5s moments: pehla contact, grenade/blast, starred gaali wali chillahat, wounded scream, surrender plea, close call. Order: chhota → sabse bada; climax ka result mat dikhao (tease).",
+  "subs": "Speaker ke aage flag (🇺🇦/🇷🇺), bold white, gaali stars ke saath (F*CK, SH*T, B*TCH, MOTHERF*CKER) — beep nahi, audio rehne do (ya halka duck)",
+  "sample_sub": "WHAT THE F*CK WAS THAT?!",
+  "sample_flag": "ru",
+  "sfx": "har cut par impact hit / whoosh, last clip par bass drop",
+  "music": "rising tension + bass hits",
+  "narration": "1 hook question over the last 5s: 'So how did it come to this?'",
+  "end": "glitch -> '#10' number card",
+  "from": "War Vault 2.7M (44s), Sinyor 7.2M (30s montage + logo), Eye on the Line (quote card + 20s)"
+ },
+ "length_presets": {
+  "10": "Top 7",
+  "15": "Top 10",
+  "20": "Top 15 / Top 20"
+ },
+ "commentary_ratio": "40%"
 }
