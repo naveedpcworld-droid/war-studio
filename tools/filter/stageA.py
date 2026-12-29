@@ -3,7 +3,7 @@ RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')
 TH=os.environ.get('WORK','work')+'/thumbs'
 OUT=os.environ.get('OUT',os.environ.get('WORK','work')+'/stageA.jsonl')
 KEY=os.environ['VISION_API_KEY']  # export VISION_API_KEY=... in your shell. NEVER commit keys.
-MODEL=sys.argv[1] if len(sys.argv)>1 else 'gemini-3.8-flash'
+MODEL=sys.argv[1] if len(sys.argv)>1 else os.environ.get('VISION_MODEL','gemini-3.8-flash')
 done=set()
 if os.path.exists(OUT):
     for l in open(OUT):
@@ -17,7 +17,7 @@ for f in sorted(sum([glob.glob(RAW+'/'+pt+'*.json') for pt in PAT.split(',')],[]
     if len(es)>CAP:
         es=es[:50]+sorted(es[50:],key=lambda e:-(e.get('view_count') or 0))[:CAP-50]
     for e in es:
-        if e['id'] in done or (e.get('duration') or 0)<int(os.environ.get('MINDUR','0')): continue
+        if e['id'] in done or (e.get('duration') if e.get('duration') is not None else 999)<int(os.environ.get('MINDUR','0')): continue
         if not os.path.exists(f"{TH}/{e['id']}.jpg"): continue
         vids.append(dict(id=e['id'],title=e.get('title'),dur=e.get('duration'),channel=ch))
 # dedupe (sinyor duplicate)

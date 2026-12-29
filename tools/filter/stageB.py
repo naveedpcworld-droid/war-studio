@@ -22,7 +22,7 @@ def call(d):
     content=[{"type":"text","text":P%(d.get('title'),d.get('duration'))}]
     for p in d['sb'][:4]:
         content.append({"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+base64.b64encode(open(p,'rb').read()).decode()}})
-    body=json.dumps({"model":"gemini-3.8-flash","messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":4000}).encode()
+    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":4000}).encode()
     for att in range(4):
         try:
             r=urllib.request.Request(os.environ.get('VISION_URL','https://api.openlux.ai/v1/chat/completions'),body,{"Content-Type":"application/json","Authorization":"Bearer "+KEY})

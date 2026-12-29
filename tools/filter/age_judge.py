@@ -40,7 +40,7 @@ def call(i):
     if len(fr)<2: print('NOFRAMES',i,flush=True); return None
     txt=P%dict(title=j.get('title'),channel=j.get('channel'),dur=j.get('duration'),views=j.get('view_count'),desc=(j.get('description') or '')[:500].replace('\n',' '))
     content=[{"type":"text","text":txt}]+[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+b64(p)}} for p in fr]
-    body=json.dumps({"model":"gemini-3.8-flash","messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":2000}).encode()
+    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":2000}).encode()
     err=None
     for att in range(4):
         try:

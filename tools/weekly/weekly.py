@@ -67,15 +67,16 @@ def load_state():
     return rows, ranked
 
 # ---------------------------------------------------------------- 1. fetch new uploads
-def fetch_new(rows, ranked, per_channel, extra_channels):
+def fetch_new(rows, ranked, per_channel, extra_channels, only_import=False, import_max=3000):
     have = {r['id'] for r in rows}
-    chans = [(c['channel_id'], c['channel'], c.get('origin', ''), c.get('tier', '')) for c in ranked if c.get('channel_id') and c.get('tier') != '5']
+    chans = [] if only_import else [(c['channel_id'], c['channel'], c.get('origin', ''), c.get('tier', '')) for c in ranked if c.get('channel_id') and c.get('tier') != '5']
     chans += [(c['channel_id'], c['channel'], c['origin'], 'new') for c in extra_channels]
+    newc = {c['channel_id'] for c in extra_channels}
     seen = set(); total = 0
     for cid, name, origin, tier in chans:
         if cid in seen: continue
         seen.add(cid)
-        d = ytdlp_flat(f'https://www.youtube.com/channel/{cid}/videos', per_channel)
+        d = ytdlp_flat(f'https://www.youtube.com/channel/{cid}/videos', import_max if cid in newc else per_channel)
         if not d: continue
         new = [e for e in d.get('entries') or [] if e.get('id') and e['id'] not in have]
         if not new: continue
@@ -84,6 +85,35 @@ def fetch_new(rows, ranked, per_channel, extra_channels):
         json.dump(d, open(os.path.join(RAW, key + '.json'), 'w'), ensure_ascii=False)
         total += len(new); log(f'{name[:30]:30} +{len(new)}')
     return total
+
+def import_videos(rows, path):
+    # search results → synthetic raw files per channel (sirf metadata; judge pipeline baaqi kaam karti hai)
+    have = {r['id'] for r in rows}
+    for f in glob.glob(os.path.join(RAW, '*.json')):
+        if os.path.basename(f).startswith(PFX): continue
+    def secs(t):
+        try:
+            p = [int(x) for x in str(t).split(':')]; v = 0
+            for x in p: v = v * 60 + x
+            return v
+        except Exception: return None
+    def views(t):
+        m = re.search(r'([\d.,]+)\s*([KMB]?)', str(t).replace('\u00a0', ' '))
+        if not m: return None
+        n = float(m.group(1).replace(',', '')); return int(n * {'': 1, 'K': 1e3, 'M': 1e6, 'B': 1e9}[m.group(2)])
+    by = collections.defaultdict(list)
+    for o in jl(path):
+        if o.get('id') in have or not o.get('channel_id'): continue
+        have.add(o['id'])
+        by[o['channel_id']].append({'id': o['id'], 'title': o.get('title'), 'duration': secs(o.get('length')), 'view_count': views(o.get('views_text')), 'url': 'https://www.youtube.com/watch?v=' + o['id']})
+    n = 0
+    for cid, es in by.items():
+        key = PFX + 'sv_' + cid; p = os.path.join(RAW, key + '.json')
+        old = json.load(open(p)).get('entries', []) if os.path.exists(p) else []
+        ids = {e['id'] for e in old}; es = old + [e for e in es if e['id'] not in ids]
+        json.dump({'channel': next((o.get('channel') for o in jl(path) if o.get('channel_id') == cid), cid), 'channel_id': cid, 'entries': es}, open(p, 'w'), ensure_ascii=False)
+        n += len(es) - len(old)
+    log('imported search videos', n, 'from', len(by), 'channels'); return n
 
 # ---------------------------------------------------------------- 2. discovery via ego lite
 EGO_SEARCH = r'''
@@ -155,7 +185,7 @@ def judge(dry):
     have = {os.path.basename(f)[:-5] for f in glob.glob(f'{WORK}/fv_detail/*.json')}
     C = []
     for i, (key, e) in ent.items():
-        a = A.get(i); dur = e.get('duration') or 0
+        a = A.get(i); dur = e.get('duration') if e.get('duration') is not None else 60
         if not a: continue
         if (a.get('cat') in ('POV_COMBAT', 'MIXED') and dur >= 20) or (a.get('cat') == 'POV_NONCOMBAT' and dur >= 60) or (a.get('cat') in ('DOCUMENTARY', 'STORY') and dur >= 900):
             if i not in have: C.append(i)
@@ -302,13 +332,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--per-channel', type=int, default=40); ap.add_argument('--no-discover', action='store_true')
     ap.add_argument('--no-push', action='store_true'); ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--import-channels', help='jsonl: channel_id,name,origin,side,evidence → saari videos import (naye original channels)')
+    ap.add_argument('--import-videos', help='jsonl: id,title,channel,channel_id,length,views_text (search se mili videos)')
+    ap.add_argument('--only-import', action='store_true', help='purane channels fetch mat karo, sirf import')
+    ap.add_argument('--import-max', type=int, default=3000); ap.add_argument('--prefix')
     a = ap.parse_args()
+    global PFX
+    if a.prefix: PFX = a.prefix
     os.makedirs(WORK, exist_ok=True)
     rows, ranked = load_state()
     seed_trace(rows); before = collections.Counter(r['decision'] for r in rows)
     usable_before = sum(1 for _ in csv.DictReader(open(os.path.join(SRC, 'videos_usable.csv'))))
     report, extra = ([], []) if a.no_discover else discover(ranked, rows)
-    n_new = fetch_new(rows, ranked, a.per_channel, extra)
+    if a.import_channels:
+        known = {c['channel_id'] for c in ranked}
+        for o in jl(a.import_channels):
+            if o['channel_id'] in known: continue
+            extra.append(dict(channel=o.get('name') or o.get('channel'), channel_id=o['channel_id'], url=f"https://www.youtube.com/channel/{o['channel_id']}",
+                              origin=o.get('origin', ''), side=o.get('side', ''), gopro_share=o.get('gopro_share', ''), why=o.get('evidence') or o.get('why', '')))
+    n_new = fetch_new(rows, ranked, a.per_channel, extra, a.only_import, a.import_max)
+    if a.import_videos: n_new += import_videos(rows, a.import_videos)
     log('new videos', n_new)
     if n_new: judge(a.dry)
     if a.dry: log('dry run: stop'); return

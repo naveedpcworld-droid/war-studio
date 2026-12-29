@@ -30,7 +30,7 @@ def grid(i):
 def call(i):
     a=A[i]
     content=[{"type":"text","text":P%(a.get('title'),a.get('dur'))},{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+grid(i)}}]
-    body=json.dumps({"model":"gemini-3.8-flash","messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":3000}).encode()
+    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":3000}).encode()
     for att in range(4):
         try:
             r=urllib.request.Request(os.environ.get('VISION_URL','https://api.openlux.ai/v1/chat/completions'),body,{"Content-Type":"application/json","Authorization":"Bearer "+KEY})

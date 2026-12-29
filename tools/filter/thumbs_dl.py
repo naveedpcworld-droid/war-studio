@@ -7,7 +7,7 @@ ids=[]
 for pt in sys.argv[1].split(','):
     for f in glob.glob(RAW+pt+'*.json'):
         for e in json.load(open(f)).get('entries') or []:
-            if (e.get('duration') or 0)>=MIN and not os.path.exists(TH+e['id']+'.jpg'): ids.append(e['id'])
+            if (e.get('duration') if e.get('duration') is not None else 999)>=MIN and not os.path.exists(TH+e['id']+'.jpg'): ids.append(e['id'])
 print('todo',len(ids),flush=True)
 def dl(i):
     try:

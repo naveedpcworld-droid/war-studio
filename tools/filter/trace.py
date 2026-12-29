@@ -23,7 +23,7 @@ def call(r):
         try: d=json.load(open(f))
         except Exception: pass
     desc=(d.get('description') or '')[:2500].replace('\n',' ')
-    body=json.dumps({"model":"gemini-3.8-flash","messages":[{"role":"user","content":P%(r['channel'],r['title'],desc or '(none)')}],"temperature":0.1,"reasoning_effort":"low","max_tokens":1500}).encode()
+    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":P%(r['channel'],r['title'],desc or '(none)')}],"temperature":0.1,"reasoning_effort":"low","max_tokens":1500}).encode()
     for att in range(4):
         try:
             q=urllib.request.Request(URL,body,{"Content-Type":"application/json","Authorization":"Bearer "+KEY})

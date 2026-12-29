@@ -43,7 +43,7 @@ def call(j):
     txt=P%dict(title=j.get('title'),channel=j.get('channel'),dur=j.get('duration'),views=j.get('view_count'),
               subs=', '.join(j.get('subs') or []) or 'none',desc=(j.get('description') or '')[:500].replace('\n',' '),nfull=len(full),nmid=len(mid))
     content=[{"type":"text","text":txt}]+[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+b64(p)}} for p in full+mid]
-    body=json.dumps({"model":"gemini-3.8-flash","messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":3000}).encode()
+    body=json.dumps({"model":os.environ.get("VISION_MODEL","gemini-3.8-flash"),"messages":[{"role":"user","content":content}],"temperature":0.1,"reasoning_effort":"low","max_tokens":3000}).encode()
     err=None
     for att in range(4):
         try:
