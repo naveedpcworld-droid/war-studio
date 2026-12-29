@@ -337,6 +337,7 @@ def main():
     ap.add_argument('--import-videos', help='jsonl: id,title,channel,channel_id,length,views_text (search se mili videos)')
     ap.add_argument('--only-import', action='store_true', help='purane channels fetch mat karo, sirf import')
     ap.add_argument('--import-max', type=int, default=3000); ap.add_argument('--prefix')
+    ap.add_argument('--rejudge', action='store_true', help='is prefix ki saari raw files dobara judge + decide (resume ke liye)')
     a = ap.parse_args()
     global PFX
     if a.prefix: PFX = a.prefix
@@ -354,9 +355,9 @@ def main():
     n_new = fetch_new(rows, ranked, a.per_channel, extra, a.only_import, a.import_max)
     if a.import_videos: n_new += import_videos(rows, a.import_videos)
     log('new videos', n_new)
-    if n_new: judge(a.dry)
+    if n_new or a.rejudge: judge(a.dry)
     if a.dry: log('dry run: stop'); return
-    new_rows = decide_new(ranked, extra) if n_new else []
+    new_rows = decide_new(ranked, extra) if (n_new or a.rejudge) else []
     have = {r['id'] for r in rows}
     rows += [r for r in new_rows if r['id'] not in have]
     write_all(rows)

@@ -13,7 +13,7 @@ let ok=0;
 for(let b=0;b<todo.length;b+=__BATCH__){
   if(b) await new Promise(r=>setTimeout(r,__DELAY__));
   const ids=todo.slice(b,b+__BATCH__);
-  const res = await page.evaluate(async (ids)=>Promise.all(ids.map(async id=>{
+  let res; try { res = await page.evaluate(async (ids)=>Promise.all(ids.map(async id=>{
     try{
       const r=await fetch(`/watch?v=${id}`); const reader=r.body.getReader(); const dec=new TextDecoder(); let s='';
       while(true){ const {done,value}=await reader.read(); if(done)break; s+=dec.decode(value,{stream:true});
@@ -29,7 +29,7 @@ for(let b=0;b<todo.length;b+=__BATCH__){
           } } }
       return {id,error:'no player response'};
     }catch(e){ return {id,error:String(e).slice(0,150)} }
-  })), ids);
+  })), ids); } catch(e){ console.log('batch fail, reload:', String(e).slice(0,80)); try{ await page.goto('https://www.youtube.com/'); await new Promise(r=>setTimeout(r,4000)); }catch(_){} continue; }
   await Promise.all(res.map(async keep=>{
     const spec=keep.spec; delete keep.spec;
     if(SB && spec){
