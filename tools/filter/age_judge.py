@@ -2,6 +2,7 @@
 # (maxres1/2/3 = 25/50/75% of runtime, fallback hq1/2/3) + thumbnail + title/description.
 import json,os,re,sys,base64,time,urllib.request,concurrent.futures as cf
 W=os.environ.get('WORK','.').rstrip('/')+'/'; D=W+'fv_detail/'; F=W+'age_frames/'; OUT=W+'stageC_age.jsonl'
+os.makedirs(F,exist_ok=True)
 KEY=os.environ['VISION_API_KEY']; URL=os.environ.get('VISION_URL','https://api.openlux.ai/v1/chat/completions')
 ids=open(W+'age_ids.txt').read().split()
 done=set(json.loads(l)['id'] for l in open(OUT)) if os.path.exists(OUT) else set()
