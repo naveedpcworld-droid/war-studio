@@ -18,7 +18,7 @@ Zaroori cheezein: `yt-dlp`, `ego-browser` (ego lite browser, YouTube **logged in
    - faceless repost / competitor / translator → sirf report
    - Report: `sources/new_channels_weekly.md`
 3. **Judge (wahi pipeline jo pehle chali thi):** thumbnail triage (`stageA.py`) → candidates → ego lite full-video storyboard (`ego_run.sh`) → strict judge (`stageC.py`). Age-restricted videos ke liye `age_judge.py`. Repost ho to asli unit trace (`trace.py`).
-4. **Update:** `videos_all`, `videos_usable.csv`, keep/maybe/aggregator CSVs, `compilation_picks.csv`, `review/review.html`, `analysis/competitor_videos.csv` (competitors ki nayi videos).
+4. **Update:** `videos_all.csv` (poora data, yahi source of truth; `tools/filter/allio.py` se load), `videos_usable.csv`, keep/maybe/aggregator CSVs, `compilation_picks.csv`, `review/review.html`, `analysis/competitor_videos.csv` (competitors ki nayi videos).
 5. **Log:** `sources/WEEKLY-LOG.md` (kitni nayi, usable pehle → baad). Phir secret check (`sk-`, `AIza`, `ghp_`, gmail), aur saaf ho tabhi commit + push.
 
 ## Schedule

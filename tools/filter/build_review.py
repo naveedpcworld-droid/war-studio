@@ -1,8 +1,9 @@
 # Build review/review.html + review/review_candidates.csv: GoPro videos that did NOT make videos_usable.csv
-# but are close (owner approves/rejects them by hand). Reads sources/videos_all.json.
+# but are close (owner approves/rejects them by hand). Reads sources/videos_all.csv.
 import json,csv,os,html,collections
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
-R=json.load(open(os.path.join(ROOT,'sources','videos_all.json')))
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from allio import load_all
+R=load_all()
 usable={r['id'] for r in csv.DictReader(open(os.path.join(ROOT,'sources','videos_usable.csv')))}
 ORIG=('OFFICIAL_UNIT','OWN_FOOTAGE_CREATOR')
 n=lambda v:float(v) if v not in (None,'') else 0.0

@@ -1,13 +1,14 @@
 # trace original unit/source for GoPro videos hosted on aggregator/repost channels (text only: title + description)
-# usage: trace.py out.jsonl   (reads videos_all.json + fv_detail descriptions)
+# usage: trace.py out.jsonl   (reads sources/videos_all.csv + fv_detail descriptions)
 import json,os,re,sys,glob,time,concurrent.futures as cf,urllib.request
 W=os.environ.get('WORK','work')+'/'
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/videos_all.json'
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from allio import load_all
 OUT=sys.argv[1]
 KEY=os.environ['VISION_API_KEY']  # NEVER commit keys
 URL=os.environ.get('VISION_URL','https://api.openlux.ai/v1/chat/completions')
 ORIG=('OFFICIAL_UNIT','OWN_FOOTAGE_CREATOR')
-R=json.load(open(SRC))
+R=load_all()
 done=set(json.loads(l)['id'] for l in open(OUT)) if os.path.exists(OUT) else set()
 todo=[r for r in R if r['decision'] in ('KEEP','CLIP','MAYBE') and r.get('channel_origin') not in ORIG and r['id'] not in done]
 print('todo',len(todo),flush=True)

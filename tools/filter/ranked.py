@@ -2,7 +2,8 @@ import json,csv,os,collections
 W=os.environ.get('WORK','work')+'/'
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sources')+'/'
 S={s['key']:s for s in json.load(open(W+'channel_stats.json'))}
-R=json.load(open(OUT+'videos_all.json'))
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from allio import load_all
+R=load_all()
 subs={}
 for f in ['sim_ab3army','sim_sinyor','sim_civdiv','sim_ild','sim_san','sim_bia']:
     for l in open(W+f+'.jsonl'):

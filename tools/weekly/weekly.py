@@ -18,6 +18,7 @@ import argparse, csv, datetime, glob, json, os, re, subprocess, sys, time, urlli
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.join(ROOT, 'sources'); RAW = os.path.join(SRC, 'raw'); FIL = os.path.join(ROOT, 'tools', 'filter')
+sys.path.insert(0, FIL); from allio import load_all  # videos_all.csv = source of truth
 WORK = os.path.expanduser(os.environ.get('WORK', '~/Documents/Remotion/war-studio-work')).rstrip('/')
 os.environ['WORK'] = WORK
 TODAY = datetime.date.today().strftime('%Y%m%d'); PFX = f'wk{TODAY}_'
@@ -62,7 +63,7 @@ def ytdlp_flat(url, n):
 
 # ---------------------------------------------------------------- state
 def load_state():
-    rows = json.load(open(os.path.join(SRC, 'videos_all.json')))
+    rows = load_all(SRC)
     ranked = list(csv.DictReader(open(os.path.join(SRC, 'sources_ranked.csv'))))
     return rows, ranked
 
@@ -286,7 +287,6 @@ def write_all(rows):
     U.sort(key=lambda r: (['KEEP', 'CLIP', 'MAYBE'].index(r['decision']), r['found_via'] != 'original channel', -num(r['commentary_score']), -num(r['views'])))
     with open(os.path.join(SRC, 'videos_usable.csv'), 'w', newline='') as f:
         wr = csv.DictWriter(f, list(U[0].keys())); wr.writeheader(); wr.writerows(U)
-    json.dump(rows, open(os.path.join(SRC, 'videos_all.json'), 'w'), ensure_ascii=False, indent=0)
     return U
 
 def seed_trace(rows):

@@ -95,7 +95,6 @@ U.sort(key=lambda r:(['KEEP','CLIP','MAYBE'].index(r['decision']),r['found_via']
 with open(OUT+'videos_usable.csv','w',newline='') as f:
     w=csv.DictWriter(f,list(U[0].keys())); w.writeheader(); w.writerows(U)
 print('USABLE',len(U),collections.Counter(r['decision'] for r in U),collections.Counter(r['found_via']=='original channel' for r in U))
-json.dump(rows,open(OUT+'videos_all.json','w'),ensure_ascii=False,indent=0)
 # channel stats
 S=[]
 for key,ci in chinfo.items():
